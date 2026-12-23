@@ -1,6 +1,6 @@
 # sunchat 需求台账
 
-当前需求 ID:R-019(init→expand) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-020 |
+当前需求 ID:R-019(requirements_confirmed 已冻结→architecture) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-020 |
 设计基线:见 baseline.md
 
 ## 需求历史
@@ -31,7 +31,7 @@
 | R-016 | 手机上传失败诊断通道+multipart CT 隐患+缓存毒化治理 | bugfix | active | - | 2026-09-13 |
 | R-017 | 跑步姿态分析(密帧+MediaPipe关键点+量化指标+VLM教练报告) | feature | active | - | 2026-09-13 |
 | R-018 | 跑姿抽帧朝向归一化(以人体头脚轴为基准,修 R-017/R-11 横躺量错轴) | bugfix | active | - | 2026-09-26 |
-| R-019 | 聊天界面响应式移动端适配(自动适应各种手机) | iteration | active | - | 2026-12-23 |
+| R-019 | 聊天界面响应式移动端适配(自动适应各种手机) | iteration | active | mobile-pair 增量(design-change,归档回写) | 2026-12-23~ |
 
 ## 需求间依赖与遗留提示
 - R-017 step-8(真人实拍对账)自 2026-09-26 起**前置依赖 R-018**:抽帧未做朝向归一化,

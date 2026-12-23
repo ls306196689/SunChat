@@ -1,0 +1,15 @@
+# R-019 决策日志
+
+追加式。格式:`- [D-nnn] YYYY-MM-DD <主题>: 决策…;理由…;放弃…`
+
+## 澄清阶段(clarify)
+
+- [D-001] 2026-12-23 范围裁定(C-1): **/m MobileView + 桌面 ChatView 壳适配同轮纳入**。FR-4/AC-4 生效;风险 R-5 的"壳级限定"缓解适用——FR-4 只做 dvh+vh 回退、无横向滚动、侧栏/顶栏行为不回归,更深交互重构走变更流程。理由: 用户选推荐项;手机直访桌面 `/` 是真实次级场景(核心场景 4),ChatView/App/main.css 的 `100vh` 已被取证(ChatView.vue:767、App.vue:85/91、main.css:14);与 C-2 标准流程裁定自洽(行为面 ≥4 文件)。放弃: 仅 /m MobileView(FR-4 搁置、AC-4 删除、直访场景留 100vh 裁底)。
+- [D-002] 2026-12-23 通道裁定(C-2): **标准流程**(init→expand→clarify→requirements→architecture→modules→plan→execute→done),micro 快速通道关闭。理由: C-1 纳入 ChatView ⇒ 行为面 index.html+MobileView+ChatView+App.vue+main.css ≥4 文件,超 micro ≤3 文件判据;两条裁定互为印证。放弃: micro 两文档快道。
+- [D-003] 2026-12-23 /m 输入区窄屏策略(C-3): **收缩+低频收纳**。相册/视频/🏃分析 按钮图标化收缩,textarea 保持 flex 主体,发送按钮固定右侧,单行不折行;窄档断点具体值在模块设计定义。理由: 单行保持单手可达与消息列表纵向空间;不引入"更多"溢出菜单的新交互状态机,不折行吃掉列表高度。放弃: "更多"溢出菜单(多一次点击+新状态)、两行换行(输入区变高挤压列表)。
+- [D-004] 2026-12-23 设备与浏览器覆盖(C-4): **320–430px 四档 + iOS Safari/Android Chrome 真机**。AC-1 devtools 逐档 320/360/390/430;真机验收 iOS Safari 与 Android Chrome 各一轮;微信内置 webview 仅冒烟不判 PASS/FAIL。理由: 320 覆盖老小屏 Android,430 覆盖 Plus/Max 级宽屏,iOS/Android 为实际使用双平台;风险 R-4(微信/老 webview 支持差异)的覆盖档位就此固定——vh 回退+dvh 双声明兜底。放弃: 微信 webview 完整入验收(真机成本高频低)、仅 390 单档(两头留空)。
+- [D-005] 2026-12-23 键盘跟随与横屏(C-5): **FR-3+FR-7 两项都入本轮**,AC-3/AC-8 生效,真机 iOS/Android 各一轮。FR-3 实现 visualViewport 跟随,仅在"已在底部"守卫内滚动跟随(R-6 缓解),可选 evt `ui.kb` 由模块设计定夺;FR-7 至少保证横屏不横向溢出、输入可达。理由: 一次做齐不留尾巴;iOS 键盘吃掉输入框是高频痛点,横屏是扫码/看视频后自然姿势。放弃: 只入键盘跟随(FR-7 留尾巴)、都不入(真机成本最低但两问题保留)。
+
+## 冻结(requirements_confirmed)
+
+- [D-006] 2026-12-23 冻结门禁: **user 确认冻结**("确认冻结(推荐)")。requirements.md 定稿 v3(删待澄清清单节,状态 confirmed),FR-1~FR-7、AC-1~AC-8 全部生效;INDEX 本行登记基线修订"mobile-pair 增量";phase clarify→requirements→architecture。理由: C-1~C-5 五项裁定全部闭环,无派生澄清项,FR-2 窄档断点与 `ui.kb` evt 均明确归模块设计定夺不阻塞冻结。程序: 门禁前 `compliance.sh gate:requirements sunchat/R-019` FAIL=0(五项全 PASS);冻结 question 单独发起未与其他事项混包;quote 于回包后写入。放弃: 无(无退回项)。

@@ -8,38 +8,45 @@
     "R-017 pose-api(/m 🏃分析按钮与埋点)"
   ],
   "project": "sunchat",
-  "phase": "clarify",
-  "gates": [],
+  "phase": "requirements",
+  "gates": [
+    {
+      "gate": "requirements_confirmed",
+      "at": "2026-12-23T20:43:45+08:00",
+      "confirmed_by": "user",
+      "quote": "确认冻结(推荐)"
+    }
+  ],
   "clarifications": [
     {
       "id": "C-1",
       "question": "范围:仅 /m MobileView,还是同时含桌面 ChatView 壳适配(FR-4)?",
-      "resolution": null,
-      "status": "open"
+      "resolution": "D-001:/m MobileView + 桌面 ChatView 壳适配同轮纳入;FR-4/AC-4 生效,壳级限定(dvh+vh 回退、无横向滚动、侧栏/顶栏不回归),更深重构走变更流程",
+      "status": "closed"
     },
     {
       "id": "C-2",
       "question": "通道:标准流程还是 micro?(行为面预估 index.html+MobileView+ChatView+App.vue+main.css ≥4 文件)",
-      "resolution": null,
-      "status": "open"
+      "resolution": "D-002:标准流程,micro 关闭(行为面 ≥4 文件,超 micro ≤3 判据;与 D-001 互为印证)",
+      "status": "closed"
     },
     {
       "id": "C-3",
       "question": "/m 输入区窄屏策略:图标化压缩 / 更多溢出菜单 / 两行换行?",
-      "resolution": null,
-      "status": "open"
+      "resolution": "D-003:收缩+低频收纳——相册/视频/🏃分析 图标化,textarea 保 flex 主体,发送固定右侧,单行不折行;窄档断点在模块设计定义",
+      "status": "closed"
     },
     {
       "id": "C-4",
       "question": "设备与浏览器覆盖:最小宽度档位、iOS Safari/Android Chrome/微信 webview 哪些入验收?",
-      "resolution": null,
-      "status": "open"
+      "resolution": "D-004:devtools 320/360/390/430 四档 + iOS Safari/Android Chrome 真机各一轮;微信 webview 仅冒烟不判 PASS/FAIL;R-4 以 vh 回退+dvh 双声明兜底",
+      "status": "closed"
     },
     {
       "id": "C-5",
       "question": "FR-3 键盘跟随与 FR-7 横屏是否入本轮(影响 AC-3/AC-8 与真机验收成本)?",
-      "resolution": null,
-      "status": "open"
+      "resolution": "D-005:FR-3、FR-7 两项都入本轮,AC-3/AC-8 生效;FR-3 仅'已在底部'守卫内滚动跟随(R-6 缓解),ui.kb evt 由模块设计定夺;FR-7 至少横屏不溢出、输入可达",
+      "status": "closed"
     }
   ],
   "modules": [],
@@ -78,12 +85,12 @@
       "desc": "dvh/visualViewport 在微信 webview 与老 Android webview 支持差异",
       "prob": "中",
       "impact": "低",
-      "mitigation": "vh 回退+dvh 双声明;visualViewport feature-detect 缺失即退化为现状;覆盖档位由 C-4 裁定",
+      "mitigation": "vh 回退+dvh 双声明;visualViewport feature-detect 缺失即退化为现状;覆盖档位已由 D-004 固定(320–430 四档 + iOS/Android 真机,微信仅冒烟)",
       "status": "open"
     },
     {
       "id": "R-5",
-      "desc": "ChatView 壳适配(C-1 纳入时)范围蔓延到侧栏/顶栏交互重构",
+      "desc": "ChatView 壳适配(D-001 已纳入)范围蔓延到侧栏/顶栏交互重构",
       "prob": "中",
       "impact": "中",
       "mitigation": "FR-4 限定壳级(dvh+无横向滚动+侧栏行为不回归);更深走变更流程",
@@ -94,7 +101,7 @@
       "desc": "键盘跟随滚动与既有 scrollBottom/滚动跟随逻辑冲突致跳动",
       "prob": "中",
       "impact": "低",
-      "mitigation": "仅在'已在底部'守卫内跟随;真机 iOS/Android 各一轮(AC-3,C-5 若裁入)",
+      "mitigation": "仅在'已在底部'守卫内跟随;真机 iOS/Android 各一轮(AC-3,D-005 已裁入)",
       "status": "open"
     }
   ],
@@ -106,5 +113,5 @@
     "push_pending": false,
     "adopted_at_commit": null
   },
-  "updated_at": "2026-12-23T20:04:30+08:00"
+  "updated_at": "2026-12-23T20:43:45+08:00"
 }

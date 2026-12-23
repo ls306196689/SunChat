@@ -8,7 +8,7 @@
     "R-017 pose-api(/m 🏃分析按钮与埋点)"
   ],
   "project": "sunchat",
-  "phase": "plan",
+  "phase": "execute",
   "gates": [
     {
       "gate": "requirements_confirmed",
@@ -27,6 +27,12 @@
       "at": "2026-12-23T21:20:35+08:00",
       "confirmed_by": "user",
       "quote": "整批确认(推荐)"
+    },
+    {
+      "gate": "plan_confirmed",
+      "at": "2026-12-23T22:26:39+08:00",
+      "confirmed_by": "user",
+      "quote": "确认计划(推荐)"
     }
   ],
   "clarifications": [
@@ -270,5 +276,5 @@
       "evidence": "[PASS] T-COMMIT-RNNN 3条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:622b6c2e7 pending=3 sample_bytes=10315 diff_bytes=16102 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-23T21:48:37+08:00"
+  "updated_at": "2026-12-23T22:26:39+08:00"
 }

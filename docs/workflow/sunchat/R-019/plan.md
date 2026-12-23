@@ -1,6 +1,6 @@
 # sunchat 执行计划
 
-需求: R-019 | 状态: pending(plan_confirmed) | 日期: 2026-12-23
+需求: R-019 | 状态: confirmed(plan_confirmed 2026-12-23,user 确认"确认计划(推荐)") | 日期: 2026-12-23
 
 依据: design-change.md(confirmed,D-007)+ modules/mobile-pair.md r2(confirmed,D-008)+ requirements.md v3 冻结(FR-1~FR-7 / AC-1~AC-8)。迭代需求,第 1 步为基线核对步(plan-execute-phase 规则)。
 

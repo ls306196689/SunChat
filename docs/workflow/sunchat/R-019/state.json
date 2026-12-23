@@ -68,7 +68,85 @@
       "design_done": true
     }
   ],
-  "steps": [],
+  "steps": [
+    {
+      "id": "1",
+      "goal": "基线核对:5 个边界文件与模块文档 r2 契约逐条对照,记录改造前基线证据 + 负对照基线(SA-B1~B8)",
+      "module": "mobile-pair",
+      "status": "pending",
+      "context": [
+        "R-019/design-change.md",
+        "R-019/modules/mobile-pair.md",
+        "frontend/index.html",
+        "frontend/src/pages/MobileView.vue",
+        "frontend/src/pages/ChatView.vue",
+        "frontend/src/App.vue",
+        "frontend/src/assets/main.css"
+      ]
+    },
+    {
+      "id": "2",
+      "goal": "壳高度双声明(变更清单 #6):四处 100vh → 100vh+100dvh 双声明 + .mv 补 vh 回退",
+      "module": "mobile-pair",
+      "status": "pending",
+      "context": [
+        "R-019/design-change.md",
+        "R-019/modules/mobile-pair.md",
+        "frontend/src/pages/ChatView.vue",
+        "frontend/src/App.vue",
+        "frontend/src/assets/main.css",
+        "frontend/src/pages/MobileView.vue",
+        "R-019/run-evidence/01-baseline.md"
+      ]
+    },
+    {
+      "id": "3",
+      "goal": "viewport meta + safe-area 补边 + 横屏媒体查询(变更清单 #1/#2/#8)",
+      "module": "mobile-pair",
+      "status": "pending",
+      "context": [
+        "R-019/design-change.md",
+        "R-019/modules/mobile-pair.md",
+        "frontend/index.html",
+        "frontend/src/pages/MobileView.vue"
+      ]
+    },
+    {
+      "id": "4",
+      "goal": "输入区图标化 + 点击目标 + 气泡媒体(变更清单 #3/#4/#5):四按钮 44×44、textarea flex、发送固定右、.mv-imgs img 45%、overflow-wrap;身份全保留",
+      "module": "mobile-pair",
+      "status": "pending",
+      "context": [
+        "R-019/design-change.md",
+        "R-019/modules/mobile-pair.md",
+        "frontend/src/pages/MobileView.vue"
+      ]
+    },
+    {
+      "id": "5",
+      "goal": "键盘跟随 + ui.kb evt(变更清单 #7):visualViewport feature-detect → resize(passive) → .mv 高度修正 + 底部守卫内跟随 + ui.kb 150px 去重;内聚 MobileView ≤15 行",
+      "module": "mobile-pair",
+      "status": "pending",
+      "context": [
+        "R-019/design-change.md",
+        "R-019/modules/mobile-pair.md",
+        "frontend/src/pages/MobileView.vue",
+        "frontend/src/utils/mobileDiag.js"
+      ]
+    },
+    {
+      "id": "6",
+      "goal": "全量验收:构建产物静态断言(OPT-012)+ 渲染层证据(OPT-011 四档+横屏 DOM 断言与截图)+ AC-7 回归 + AC-4 前后对照 + 真机走查(用户) + 风险终态",
+      "module": "mobile-pair",
+      "status": "pending",
+      "context": [
+        "R-019/design-change.md",
+        "R-019/modules/mobile-pair.md",
+        "R-019/plan.md",
+        "R-019/run-evidence/"
+      ]
+    }
+  ],
   "analyses": [],
   "requirements_version": 1,
   "change_count": 0,
@@ -192,5 +270,5 @@
       "evidence": "[PASS] T-COMMIT-RNNN 3条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:622b6c2e7 pending=3 sample_bytes=10315 diff_bytes=16102 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-23T21:33:56+08:00"
+  "updated_at": "2026-12-23T21:48:37+08:00"
 }

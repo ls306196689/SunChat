@@ -219,7 +219,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "913586fb6d0bf96bedd36ade2af1214782855b4b",
+    "last_pushed_commit": "1f331735eebea759b3788cf010606ec415baf20a",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -274,7 +274,24 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 3条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:622b6c2e7 pending=3 sample_bytes=10315 diff_bytes=16102 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-23T22:41:00+08:00",
+      "node": "plan 门禁后推送(执行计划 27233822 + push 记账 194d966e + issue-024 数据侧修复 daa1c89e + 门禁回写 1f331735)",
+      "range": "913586fb6d0bf96bedd36ade2af1214782855b4b..1f331735eebea759b3788cf010606ec415baf20a",
+      "range_endpoints_verified": {
+        "base": "913586fb6d0bf96bedd36ade2af1214782855b4b",
+        "head": "1f331735eebea759b3788cf010606ec415baf20a",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 1f331735eebea759b3788cf010606ec415baf20a"
+      },
+      "pending": 4,
+      "pending_readback": "git rev-list --count 913586fb..HEAD → 4",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 4条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:913586fb6 pending=4 sample_bytes=14791 diff_bytes=23272 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-23T22:26:39+08:00"
+  "updated_at": "2026-12-23T22:41:00+08:00"
 }

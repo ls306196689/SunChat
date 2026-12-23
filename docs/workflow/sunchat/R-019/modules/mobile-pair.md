@@ -1,6 +1,6 @@
 # 模块: mobile-pair(局域网手机接入)
 
-状态: draft(待 design_confirmed 门禁;归档时回写 `design/modules/mobile-pair.md`) | 修订轮次: r2 | 日期: 2026-12-23
+状态: confirmed(design_confirmed 门禁 2026-12-23,user:"整批确认(推荐)";归档时回写 `design/modules/mobile-pair.md`) | 修订轮次: r2 | 日期: 2026-12-23
 
 ## 修订记录
 

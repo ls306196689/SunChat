@@ -1,6 +1,6 @@
 # sunchat 需求台账
 
-当前需求 ID:R-019(architecture_confirmed 已过→modules) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-020 |
+当前需求 ID:R-019(design_confirmed 已过→plan) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-020 |
 设计基线:见 baseline.md
 
 ## 需求历史

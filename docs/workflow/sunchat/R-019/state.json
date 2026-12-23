@@ -123,7 +123,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "4ff51839",
+    "last_pushed_commit": "622b6c2e",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -144,7 +144,24 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 3条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:4d101e699 pending=3 sample_bytes=19887 diff_bytes=30720 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-23T21:07:36+08:00",
+      "node": "architecture 门禁后推送(design-change 定稿+门禁确认+post-gate 回写)",
+      "range": "4ff51839..622b6c2e",
+      "range_endpoints_verified": {
+        "base": "4ff5183930f68f2b2e82d5d56afab07e1177280c",
+        "head": "622b6c2e7553895219721591589c4281423b5570",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 622b6c2e7553895219721591589c4281423b5570"
+      },
+      "pending": 1,
+      "pending_readback": "git rev-list --count 4ff51839..622b6c2e → 1",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:4ff518393 pending=1 sample_bytes=9567 diff_bytes=12241 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-23T21:01:23+08:00"
+  "updated_at": "2026-12-23T21:07:36+08:00"
 }

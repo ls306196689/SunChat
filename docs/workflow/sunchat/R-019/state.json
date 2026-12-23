@@ -55,7 +55,13 @@
       "status": "closed"
     }
   ],
-  "modules": [],
+  "modules": [
+    {
+      "name": "mobile-pair",
+      "design_doc": "docs/workflow/sunchat/R-019/modules/mobile-pair.md",
+      "design_done": true
+    }
+  ],
   "steps": [],
   "analyses": [],
   "requirements_version": 1,
@@ -163,5 +169,5 @@
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:4ff518393 pending=1 sample_bytes=9567 diff_bytes=12241 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-23T21:07:36+08:00"
+  "updated_at": "2026-12-23T21:13:57+08:00"
 }

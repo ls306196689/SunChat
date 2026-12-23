@@ -1,0 +1,30 @@
+{
+  "req_id": "R-019",
+  "req_type": "iteration",
+  "base_requirements": [
+    "R-014 mobile-pair(/m MobileView+App.vue bare壳+SPA回退)",
+    "R-015 mobile-pair 修订(壳适配 100dvh+dev端口提示)",
+    "R-016 mobileDiag(诊断通道,不得破坏 canary)",
+    "R-017 pose-api(/m 🏃分析按钮与埋点)"
+  ],
+  "project": "sunchat",
+  "phase": "init",
+  "gates": [],
+  "clarifications": [],
+  "modules": [],
+  "steps": [],
+  "analyses": [],
+  "requirements_version": 1,
+  "change_count": 0,
+  "escalated_from_micro": false,
+  "risks": [],
+  "repo": {
+    "created": true,
+    "remote": "https://github.com/ls306196689/SunChat.git",
+    "branch": "master",
+    "last_pushed_commit": "4d101e69",
+    "push_pending": false,
+    "adopted_at_commit": null
+  },
+  "updated_at": "2026-12-23T19:59:56+08:00"
+}

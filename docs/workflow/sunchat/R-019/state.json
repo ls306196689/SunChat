@@ -8,13 +8,19 @@
     "R-017 pose-api(/m 🏃分析按钮与埋点)"
   ],
   "project": "sunchat",
-  "phase": "requirements",
+  "phase": "modules",
   "gates": [
     {
       "gate": "requirements_confirmed",
       "at": "2026-12-23T20:43:45+08:00",
       "confirmed_by": "user",
       "quote": "确认冻结(推荐)"
+    },
+    {
+      "gate": "architecture_confirmed",
+      "at": "2026-12-23T21:01:23+08:00",
+      "confirmed_by": "user",
+      "quote": "确认架构(推荐)"
     }
   ],
   "clarifications": [
@@ -103,15 +109,42 @@
       "impact": "低",
       "mitigation": "仅在'已在底部'守卫内跟随;真机 iOS/Android 各一轮(AC-3,D-005 已裁入)",
       "status": "open"
+    },
+    {
+      "id": "R-7",
+      "desc": "visualViewport resize 高频触发致 DOM 写抖动/ui.kb evt 刷屏(architecture 相位新增)",
+      "prob": "低",
+      "impact": "低",
+      "mitigation": "passive 监听+150px 阈值去重+仅'已在底部'守卫内写;真机走查流畅度(design-change #7)",
+      "status": "open"
     }
   ],
   "repo": {
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "4d101e69",
+    "last_pushed_commit": "4ff51839",
     "push_pending": false,
     "adopted_at_commit": null
   },
-  "updated_at": "2026-12-23T20:43:45+08:00"
+  "push_attempts": [
+    {
+      "at": "2026-12-23T20:49:55+08:00",
+      "node": "requirements-phase 冻结后建仓首推",
+      "range": "4d101e69..4ff51839",
+      "range_endpoints_verified": {
+        "base": "4d101e699b7fab25eedd5376388bf6f0aff89bd0",
+        "head": "4ff5183930f68f2b2e82d5d56afab07e1177280c",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 4ff5183930f68f2b2e82d5d56afab07e1177280c"
+      },
+      "pending": 3,
+      "pending_readback": "git rev-list --count 4d101e69..4ff51839 → 3",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 3条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:4d101e699 pending=3 sample_bytes=19887 diff_bytes=30720 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    }
+  ],
+  "updated_at": "2026-12-23T21:01:23+08:00"
 }

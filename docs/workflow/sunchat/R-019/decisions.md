@@ -13,3 +13,7 @@
 ## 冻结(requirements_confirmed)
 
 - [D-006] 2026-12-23 冻结门禁: **user 确认冻结**("确认冻结(推荐)")。requirements.md 定稿 v3(删待澄清清单节,状态 confirmed),FR-1~FR-7、AC-1~AC-8 全部生效;INDEX 本行登记基线修订"mobile-pair 增量";phase clarify→requirements→architecture。理由: C-1~C-5 五项裁定全部闭环,无派生澄清项,FR-2 窄档断点与 `ui.kb` evt 均明确归模块设计定夺不阻塞冻结。程序: 门禁前 `compliance.sh gate:requirements sunchat/R-019` FAIL=0(五项全 PASS);冻结 question 单独发起未与其他事项混包;quote 于回包后写入。放弃: 无(无退回项)。
+
+## 架构(architecture_confirmed)
+
+- [D-007] 2026-12-23 架构门禁: **user 确认架构**("确认架构(推荐)")。design-change.md 定稿(状态 draft→confirmed):设计定夺 6 条(断点=输入区不做宽度断点/四按钮无条件图标化;键盘跟随=visualViewport feature-detect+80px 底部守卫内跟随+`.mv` 高度修正,无新文件;`ui.kb` evt 入,R-016 diagStep 复用,150px 阈值去重;壳高度四处 `100vh`→双声明回退+`.mv` 补 vh 回退;零新增文件;可测纯函数无→plan 阶段规则 11 单测豁免)+变更清单 8 条(全"兼容",废弃:无)+风险表 R-1~R-7(同步 state.risks)+M9 四类检查+自查①–⑤ 全过审;gates 追加 architecture_confirmed;phase architecture→modules(mobile-pair 新版四节文档)。理由: 唯一受影响模块 mobile-pair 呈现层,会话/发送/上传/诊断契约不动;全部改动 CSS/meta/单组件监听,`git revert` 即整体回滚;OPT-039 产品简化评审通过。程序: 门禁前 `compliance.sh gate:architecture sunchat/R-019` FAIL=0(六项全 PASS:T-STATE-ENUM/T-STATE-1INPROG/T-GATES-NOSKIP/T-COMMIT-RNNN/T-GATE-DOCCLAIM/T-GATE-CONFIRMER);question 单独发起呈现设计定夺+变更清单+风险表;quote 于回包后写入。放弃: 确认但有批注(无批注)、退回修改(无退回项)。

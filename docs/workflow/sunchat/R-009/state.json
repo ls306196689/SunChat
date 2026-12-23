@@ -69,8 +69,8 @@
       "prob": "中",
       "impact": "中",
       "mitigation": "确认式交互编辑兜底;WHISPER_MODEL_SIZE可升配",
-      "status": "open(转前端实机跟踪:确认式交互保底,识别率待真人样本)",
-      "note": "真人识别率转交互层跟踪(确认式编辑兜底)"
+      "status": "mitigated",
+      "note": "真人识别率转交互层跟踪(确认式编辑兜底);依据:R-009/plan.md 风险终态'open→转实机跟踪(确认式交互保底,准确率待真人验证)',兜底措施已在案 → issue-024 §1 数据侧修复取 mitigated 分支(2026-12-23)"
     },
     {
       "id": "R-2",
@@ -109,8 +109,8 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "(archive)",
+    "last_pushed_commit": "b15b64278f8ae6095a93fdc06af54c055e8b49a9",
     "push_pending": false
   },
-  "updated_at": "2026-09-11T10:24:00+08:00"
+  "updated_at": "2026-12-23T22:08:38+08:00"
 }

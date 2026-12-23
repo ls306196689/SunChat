@@ -135,7 +135,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "622b6c2e",
+    "last_pushed_commit": "913586fb6d0bf96bedd36ade2af1214782855b4b",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -173,7 +173,24 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:4ff518393 pending=1 sample_bytes=9567 diff_bytes=12241 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-23T21:33:56+08:00",
+      "node": "design 门禁后推送(记账 21e3f626 + 模块 r2 5c66e361 + 门禁回写 913586fb)",
+      "range": "622b6c2e..913586fb6d0bf96bedd36ade2af1214782855b4b",
+      "range_endpoints_verified": {
+        "base": "622b6c2e7553895219721591589c4281423b5570",
+        "head": "913586fb6d0bf96bedd36ade2af1214782855b4b",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 913586fb6d0bf96bedd36ade2af1214782855b4b"
+      },
+      "pending": 3,
+      "pending_readback": "git rev-list --count 622b6c2e..913586fb → 3",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 3条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:622b6c2e7 pending=3 sample_bytes=10315 diff_bytes=16102 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-23T21:20:35+08:00"
+  "updated_at": "2026-12-23T21:33:56+08:00"
 }

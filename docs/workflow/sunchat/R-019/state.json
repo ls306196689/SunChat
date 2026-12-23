@@ -8,16 +8,96 @@
     "R-017 pose-api(/m 🏃分析按钮与埋点)"
   ],
   "project": "sunchat",
-  "phase": "init",
+  "phase": "clarify",
   "gates": [],
-  "clarifications": [],
+  "clarifications": [
+    {
+      "id": "C-1",
+      "question": "范围:仅 /m MobileView,还是同时含桌面 ChatView 壳适配(FR-4)?",
+      "resolution": null,
+      "status": "open"
+    },
+    {
+      "id": "C-2",
+      "question": "通道:标准流程还是 micro?(行为面预估 index.html+MobileView+ChatView+App.vue+main.css ≥4 文件)",
+      "resolution": null,
+      "status": "open"
+    },
+    {
+      "id": "C-3",
+      "question": "/m 输入区窄屏策略:图标化压缩 / 更多溢出菜单 / 两行换行?",
+      "resolution": null,
+      "status": "open"
+    },
+    {
+      "id": "C-4",
+      "question": "设备与浏览器覆盖:最小宽度档位、iOS Safari/Android Chrome/微信 webview 哪些入验收?",
+      "resolution": null,
+      "status": "open"
+    },
+    {
+      "id": "C-5",
+      "question": "FR-3 键盘跟随与 FR-7 横屏是否入本轮(影响 AC-3/AC-8 与真机验收成本)?",
+      "resolution": null,
+      "status": "open"
+    }
+  ],
   "modules": [],
   "steps": [],
   "analyses": [],
   "requirements_version": 1,
   "change_count": 0,
   "escalated_from_micro": false,
-  "risks": [],
+  "risks": [
+    {
+      "id": "R-1",
+      "desc": "viewport-fit=cover 副作用:全部内容延伸到刘海/手势条区,补边不全则新遮挡(现仅 .mv-in 补 bottom,.mv-bar 顶栏/遮罩未核)",
+      "prob": "中",
+      "impact": "中",
+      "mitigation": "审计 .mv-bar/.mv-in/.mv-guide/.mv-mask 四边 padding;刘海机真机抽查(AC-2)",
+      "status": "open"
+    },
+    {
+      "id": "R-2",
+      "desc": "输入区改造丢 R-017 🏃分析/麦克风/R-014 相册按钮的事件绑定或 ref",
+      "prob": "中",
+      "impact": "中",
+      "mitigation": "只动布局/样式,保留元素与 handler 身份;AC-7 全通道走查(canary+🏃+发送/附件/语音/新对话)",
+      "status": "open"
+    },
+    {
+      "id": "R-3",
+      "desc": "index.html viewport meta 行改动误伤相邻 R-016 canary 内联脚本",
+      "prob": "低",
+      "impact": "高",
+      "mitigation": "只改 meta 行 content 属性;diff 核对;AC-7 / 与 /m 各验一次 page.canary 到达",
+      "status": "open"
+    },
+    {
+      "id": "R-4",
+      "desc": "dvh/visualViewport 在微信 webview 与老 Android webview 支持差异",
+      "prob": "中",
+      "impact": "低",
+      "mitigation": "vh 回退+dvh 双声明;visualViewport feature-detect 缺失即退化为现状;覆盖档位由 C-4 裁定",
+      "status": "open"
+    },
+    {
+      "id": "R-5",
+      "desc": "ChatView 壳适配(C-1 纳入时)范围蔓延到侧栏/顶栏交互重构",
+      "prob": "中",
+      "impact": "中",
+      "mitigation": "FR-4 限定壳级(dvh+无横向滚动+侧栏行为不回归);更深走变更流程",
+      "status": "open"
+    },
+    {
+      "id": "R-6",
+      "desc": "键盘跟随滚动与既有 scrollBottom/滚动跟随逻辑冲突致跳动",
+      "prob": "中",
+      "impact": "低",
+      "mitigation": "仅在'已在底部'守卫内跟随;真机 iOS/Android 各一轮(AC-3,C-5 若裁入)",
+      "status": "open"
+    }
+  ],
   "repo": {
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
@@ -26,5 +106,5 @@
     "push_pending": false,
     "adopted_at_commit": null
   },
-  "updated_at": "2026-12-23T19:59:56+08:00"
+  "updated_at": "2026-12-23T20:04:30+08:00"
 }

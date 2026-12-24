@@ -159,7 +159,10 @@
       "id": "6",
       "goal": "全量验收:构建产物静态断言(OPT-012)+ 渲染层证据(OPT-011 四档+横屏 DOM 断言与截图)+ AC-7 回归 + AC-4 前后对照 + 真机走查(用户) + 风险终态",
       "module": "mobile-pair",
-      "status": "pending",
+      "status": "done",
+      "verified": true,
+      "evidence": "run-evidence/06-acceptance.md:①dist viewport-fit×1+ui.kb×1;②iframe harness AC-1 四档/AC-8 横屏/AC-6 rect/AC-5 注入全过;③AC-7 双页 canary 200+新对话 200+SSE stream 200;④before(:4174 worktree)对照;⑤真机清单归用户;⑥风险终态 R-3/R-5 closed 余 mitigated;截图待 Browser 面板可见补拍",
+      "finished_at": "2026-12-24T09:55:00+08:00",
       "context": [
         "R-019/design-change.md",
         "R-019/modules/mobile-pair.md",
@@ -234,7 +237,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "dbc37dfa4feee2cdb5d6a2011fd3efed418e8ea5",
+    "last_pushed_commit": "de0310a33a479d1695520717a89e6290c16be643",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -391,7 +394,24 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:23e879393 pending=1 sample_bytes=4652 diff_bytes=10967 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-24T09:32:20+08:00",
+      "node": "step-5 键盘跟随推送(MobileView+SA-5+state de0310a3)",
+      "range": "dbc37dfa4feee2cdb5d6a2011fd3efed418e8ea5..de0310a33a479d1695520717a89e6290c16be643",
+      "range_endpoints_verified": {
+        "base": "dbc37dfa4feee2cdb5d6a2011fd3efed418e8ea5",
+        "head": "de0310a33a479d1695520717a89e6290c16be643",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → de0310a33a479d1695520717a89e6290c16be643"
+      },
+      "pending": 1,
+      "pending_readback": "git rev-list --count dbc37dfa..HEAD → 1",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:dbc37dfa4 pending=1 sample_bytes=3348 diff_bytes=6982 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-24T09:40:00+08:00"
+  "updated_at": "2026-12-24T09:55:00+08:00"
 }

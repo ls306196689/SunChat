@@ -283,7 +283,7 @@ async function newSession() {
 </template>
 
 <style scoped>
-.mv { display: flex; flex-direction: column; height: 100dvh; background: #f5f6f8; }
+.mv { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #f5f6f8; }
 .mv-bar { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e5e7eb; }
 .mv-title { font-weight: 700; }
 .mv-sel { flex: 1; min-width: 0; padding: 6px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }

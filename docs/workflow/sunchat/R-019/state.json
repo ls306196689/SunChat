@@ -97,7 +97,10 @@
       "id": "2",
       "goal": "壳高度双声明(变更清单 #6):四处 100vh → 100vh+100dvh 双声明 + .mv 补 vh 回退",
       "module": "mobile-pair",
-      "status": "pending",
+      "status": "done",
+      "verified": true,
+      "evidence": "static_assert.sh SA-2a~2d worktree FAIL=0;负对照 97ba244a FAIL=4 必红;npm run build ✓6.11s;diff 面=4 源文件+6/−1",
+      "finished_at": "2026-12-24T09:30:30+08:00",
       "context": [
         "R-019/design-change.md",
         "R-019/modules/mobile-pair.md",
@@ -222,7 +225,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "c67f96920d357bcdd8e95aaf4f05b5a8b58316a4",
+    "last_pushed_commit": "97ba244a98ed07d38a18ed0cae67468287f6901e",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -311,7 +314,24 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:1f331735e pending=1 sample_bytes=1117 diff_bytes=2368 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-24T09:29:28+08:00",
+      "node": "step-1 基线核对推送(01-baseline.md + baseline-check.sh + state 97ba244a)",
+      "range": "c67f96920d357bcdd8e95aaf4f05b5a8b58316a4..97ba244a98ed07d38a18ed0cae67468287f6901e",
+      "range_endpoints_verified": {
+        "base": "c67f96920d357bcdd8e95aaf4f05b5a8b58316a4",
+        "head": "97ba244a98ed07d38a18ed0cae67468287f6901e",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 97ba244a98ed07d38a18ed0cae67468287f6901e"
+      },
+      "pending": 1,
+      "pending_readback": "git rev-list --count c67f9692..HEAD → 1",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:c67f96920 pending=1 sample_bytes=7611 diff_bytes=9932 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
-  "updated_at": "2026-12-24T09:28:18+08:00"
+  "updated_at": "2026-12-24T09:30:30+08:00"
 }

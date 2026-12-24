@@ -83,12 +83,14 @@ body {
 #app {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
 .app-layout {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
 }
 
 .app-layout :deep(.n-layout-sider) {

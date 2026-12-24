@@ -1,7 +1,7 @@
 <script setup>
 // R-014: 局域网移动会话页(轻量单栏)。复用 chat store(streamChat/sendMessage/会话)
 // 与 request.js 上传封装(uploadChatImage/uploadVideoFrames/transcribeSpeech/speechStatus)。
-import { ref, nextTick, onMounted } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import { useChatStore } from '@/stores/chat'
 import {
   uploadChatImage, uploadVideoFrames, transcribeSpeech, speechStatus, chatImageUrl,
@@ -29,9 +29,22 @@ const audioInput = ref(null)
 let recorder = null
 let audioChunks = []
 
+// ===== R-019: 键盘跟随(visualViewport,内聚 ≤15 行) =====
+const mvEl = ref(null)
+let kbH = 0
+function onKbResize() {
+  const vv = window.visualViewport
+  if (mvEl.value) mvEl.value.style.height = vv.height + 'px'
+  const el = listEl.value
+  if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 80) el.scrollTop = el.scrollHeight
+  if (Math.abs(vv.height - kbH) >= 150) { kbH = vv.height; diag('ui.kb', { state: vv.height < window.innerHeight - 150 ? 'open' : 'close', h: Math.round(vv.height) }) }
+}
+onUnmounted(() => { if (window.visualViewport) window.visualViewport.removeEventListener('resize', onKbResize) })
+
 onMounted(async () => {
   diagInit('/m')  // R-016: 诊断通道(默认开启,阶段事件批量回传)
   micSupported.value = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onKbResize, { passive: true })
   try {
     await chatStore.fetchSessions()
     if (chatStore.sessions.length) await chatStore.switchSession(chatStore.sessions[0].session_id)
@@ -214,7 +227,7 @@ async function newSession() {
 </script>
 
 <template>
-  <div class="mv">
+  <div ref="mvEl" class="mv">
     <header class="mv-bar">
       <span class="mv-title">SunChat</span>
       <select class="mv-sel" :value="chatStore.currentSession?.session_id"

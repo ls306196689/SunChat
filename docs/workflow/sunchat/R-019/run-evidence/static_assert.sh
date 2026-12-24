@@ -105,5 +105,23 @@ for h in 'onPickImages' 'onPickVideo' 'maybePoseGuideThenPick' 'toggleMic' 'onPi
 done
 [ "$b4f" = 1 ] && pass "SA-4f 身份保留(4 input+6 handler 引用)" || fail "SA-4f 身份保留(4 input+6 handler 引用)"
 
+# ---- SA-5 键盘跟随 + ui.kb evt(变更清单 #7)----
+# SA-5a: visualViewport feature-detect + resize passive 监听
+grep -q 'window.visualViewport' "$MV" \
+  && grep -q "addEventListener('resize', onKbResize, { passive: true })" "$MV" \
+  && pass "SA-5a visualViewport+resize passive" || fail "SA-5a visualViewport+resize passive"
+# SA-5b: 底部守卫 80px 内 scrollTop 跟随
+grep -q 'scrollHeight - el.scrollTop - el.clientHeight < 80' "$MV" && grep -q 'el.scrollTop = el.scrollHeight' "$MV" \
+  && pass "SA-5b 底部守卫 80+scrollTop 跟随" || fail "SA-5b 底部守卫 80+scrollTop 跟随"
+# SA-5c: ui.kb 字面量 + 150px 阈值去重
+grep -q "ui.kb" "$MV" && grep -q 'Math.abs(vv.height - kbH) >= 150' "$MV" \
+  && pass "SA-5c ui.kb+150 去重" || fail "SA-5c ui.kb+150 去重"
+# SA-5d: onUnmounted removeEventListener
+grep -q 'onUnmounted' "$MV" && grep -q "removeEventListener('resize', onKbResize)" "$MV" \
+  && pass "SA-5d onUnmounted 移除" || fail "SA-5d onUnmounted 移除"
+# SA-5e: 逻辑行数 ≤15(键盘跟随块至 passive 监听行,不含空行/注释,wc 复核)
+SA5E=$(sed -n '/R-019: 键盘跟随/,/passive: true/p' "$MV" | grep -vE '^[[:space:]]*(//|$)' | wc -l)
+[ "$SA5E" -le 15 ] && pass "SA-5e 逻辑行数 $SA5E ≤15" || fail "SA-5e 逻辑行数 $SA5E >15"
+
 echo "— static_assert[$LABEL] @ sunchat/R-019: FAIL=$FAIL"
 [ "$FAIL" = 0 ]

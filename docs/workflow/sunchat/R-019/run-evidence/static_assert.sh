@@ -77,5 +77,33 @@ else
   fail "SA-3d 横屏媒体查询+横向 safe-area"
 fi
 
+# ---- SA-4 输入区图标化 + 点击目标 + 气泡媒体(变更清单 #3/#4/#5)----
+# SA-4a: .mv-btn 44×44
+grep '^\.mv-btn {' "$MV" | grep -q 'min-width: 44px' && grep '^\.mv-btn {' "$MV" | grep -q 'min-height: 44px' \
+  && pass "SA-4a .mv-btn 44×44" || fail "SA-4a .mv-btn 44×44"
+# SA-4b: textarea flex:1 + min-width:0
+grep '^\.mv-in textarea {' "$MV" | grep -q 'flex: 1' && grep '^\.mv-in textarea {' "$MV" | grep -q 'min-width: 0' \
+  && pass "SA-4b textarea flex:1+min-width:0" || fail "SA-4b textarea flex:1+min-width:0"
+# SA-4c: .mv-send/.mv-sel min-height:40px(+发送 flex:none)
+grep '^\.mv-send {' "$MV" | grep -q 'min-height: 40px' && grep '^\.mv-send {' "$MV" | grep -q 'flex: none' \
+  && grep '^\.mv-sel {' "$MV" | grep -q 'min-height: 40px' \
+  && pass "SA-4c .mv-send/.mv-sel ≥40px" || fail "SA-4c .mv-send/.mv-sel ≥40px"
+# SA-4d: .mv-imgs img 45% 且无 140px(宽)
+grep '^\.mv-imgs img {' "$MV" | grep -q 'max-width: 45%' && ! grep '^\.mv-imgs img {' "$MV" | grep -q 'max-width: 140px' \
+  && pass "SA-4d .mv-imgs img 45%" || fail "SA-4d .mv-imgs img 45%"
+# SA-4e: .mv-bub overflow-wrap:anywhere
+grep '^\.mv-bub {' "$MV" | grep -q 'overflow-wrap: anywhere' \
+  && pass "SA-4e .mv-bub overflow-wrap" || fail "SA-4e .mv-bub overflow-wrap"
+# SA-4f: 身份保留(夹具③——基线与改造后均须绿)
+TPL=$(sed -n '/<template>/,/<\/template>/p' "$MV")
+b4f=1
+for t in 'ref="imgInput"' 'ref="videoInput"' 'ref="poseInput"' 'ref="audioInput"'; do
+  printf '%s\n' "$TPL" | grep -q "$t" || b4f=0
+done
+for h in 'onPickImages' 'onPickVideo' 'maybePoseGuideThenPick' 'toggleMic' 'onPickAudio' '@click="send"'; do
+  printf '%s\n' "$TPL" | grep -q "$h" || b4f=0
+done
+[ "$b4f" = 1 ] && pass "SA-4f 身份保留(4 input+6 handler 引用)" || fail "SA-4f 身份保留(4 input+6 handler 引用)"
+
 echo "— static_assert[$LABEL] @ sunchat/R-019: FAIL=$FAIL"
 [ "$FAIL" = 0 ]

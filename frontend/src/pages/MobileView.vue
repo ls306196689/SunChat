@@ -266,15 +266,15 @@ async function newSession() {
       </div>
     </div>
     <footer class="mv-in">
-      <button class="mv-btn" :disabled="transcribing" @click="imgInput.click()">相册</button>
+      <button class="mv-btn" :disabled="transcribing" title="相册" aria-label="相册" @click="imgInput.click()">🖼️</button>
       <input ref="imgInput" type="file" accept="image/*" multiple hidden @change="onPickImages" />
-      <button class="mv-btn" :disabled="transcribing" @click="$refs.videoInput.click()">视频</button>
+      <button class="mv-btn" :disabled="transcribing" title="视频" aria-label="视频" @click="$refs.videoInput.click()">🎬</button>
       <input ref="videoInput" type="file" accept="video/*" hidden @change="onPickVideo" />
-      <button class="mv-btn" :disabled="poseRunning || transcribing" @click="maybePoseGuideThenPick">{{ poseRunning ? '分析中…' : '🏃分析' }}</button>
+      <button class="mv-btn" :disabled="poseRunning || transcribing" title="跑步姿态分析" aria-label="跑步姿态分析" @click="maybePoseGuideThenPick">{{ poseRunning ? '⏳' : '🏃' }}</button>
       <input ref="poseInput" type="file" accept="video/*" hidden @change="onPickPose" />
-      <button v-if="micSupported" class="mv-btn" :class="{ rec: recording }"
-              :disabled="transcribing" @click="toggleMic">{{ recording ? '停止' : '麦克风' }}</button>
-      <button v-else class="mv-btn" @click="$refs.audioInput.click()">音频文件</button>
+      <button v-if="micSupported" class="mv-btn" :class="{ rec: recording }" title="麦克风" aria-label="麦克风"
+              :disabled="transcribing" @click="toggleMic">{{ recording ? '⏹' : '🎤' }}</button>
+      <button v-else class="mv-btn" title="音频文件" aria-label="音频文件" @click="$refs.audioInput.click()">🎵</button>
       <input ref="audioInput" type="file" accept="audio/*" hidden @change="onPickAudio" />
       <textarea v-model="input" rows="1" placeholder="与助手 conversation…" @keydown.enter.exact.prevent="send" />
       <button class="mv-send" :disabled="sending || transcribing" @click="send">{{ sending ? '…' : '发送' }}</button>
@@ -286,15 +286,15 @@ async function newSession() {
 .mv { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #f5f6f8; }
 .mv-bar { display: flex; gap: 8px; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 12px; background: #fff; border-bottom: 1px solid #e5e7eb; }
 .mv-title { font-weight: 700; }
-.mv-sel { flex: 1; min-width: 0; padding: 6px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+.mv-sel { flex: 1; min-width: 0; min-height: 40px; padding: 6px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
 .mv-list { flex: 1; overflow-y: auto; padding: 12px; }
 .mv-row { display: flex; margin-bottom: 10px; }
 .mv-row.user { justify-content: flex-end; }
 .mv-row.assistant { justify-content: flex-start; }
-.mv-bub { max-width: 82%; padding: 9px 12px; border-radius: 14px; background: #fff; border: 1px solid #e5e7eb; word-break: break-word; }
+.mv-bub { max-width: 82%; padding: 9px 12px; border-radius: 14px; background: #fff; border: 1px solid #e5e7eb; word-break: break-word; overflow-wrap: anywhere; }
 .mv-row.user .mv-bub { background: #2563eb; color: #fff; border-color: #2563eb; }
 .mv-imgs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
-.mv-imgs img { max-width: 140px; max-height: 140px; border-radius: 8px; object-fit: cover; }
+.mv-imgs img { max-width: 45%; max-height: 140px; border-radius: 8px; object-fit: cover; }
 .mv-text { white-space: pre-wrap; }
 .mv-pend { display: flex; gap: 8px; overflow-x: auto; padding: 6px 12px; background: #fff; border-top: 1px solid #e5e7eb; }
 .mv-pitem { position: relative; flex: 0 0 auto; }
@@ -304,10 +304,10 @@ async function newSession() {
 .mv-perr { font-size: 11px; color: #dc2626; max-width: 70px; }
 .mv-err { margin: 0 12px; padding: 4px 8px; font-size: 12px; color: #dc2626; background: #fef2f2; border-radius: 6px; }
 .mv-in { display: flex; gap: 6px; align-items: flex-end; padding: 8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); background: #fff; border-top: 1px solid #e5e7eb; }
-.mv-in textarea { flex: 1; resize: none; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; max-height: 96px; }
-.mv-btn { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; background: #f9fafb; font-size: 13px; }
+.mv-in textarea { flex: 1; min-width: 0; resize: none; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; max-height: 96px; }
+.mv-btn { padding: 8px 10px; min-width: 44px; min-height: 44px; border: 1px solid #d1d5db; border-radius: 10px; background: #f9fafb; font-size: 13px; }
 .mv-btn.rec { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
-.mv-send { padding: 8px 14px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 15px; }
+.mv-send { flex: none; padding: 8px 14px; min-height: 40px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 15px; }
 .mv-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 30; padding: 20px; }
 .mv-guide { background: #fff; border-radius: 14px; padding: 16px; max-width: 340px; }
 .mv-guide ul { margin: 8px 0; padding-left: 18px; font-size: 13px; line-height: 1.7; }

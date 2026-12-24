@@ -284,7 +284,7 @@ async function newSession() {
 
 <style scoped>
 .mv { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #f5f6f8; }
-.mv-bar { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+.mv-bar { display: flex; gap: 8px; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 12px; background: #fff; border-bottom: 1px solid #e5e7eb; }
 .mv-title { font-weight: 700; }
 .mv-sel { flex: 1; min-width: 0; padding: 6px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
 .mv-list { flex: 1; overflow-y: auto; padding: 12px; }
@@ -303,7 +303,7 @@ async function newSession() {
 .mv-x { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: none; background: #1118; color: #fff; }
 .mv-perr { font-size: 11px; color: #dc2626; max-width: 70px; }
 .mv-err { margin: 0 12px; padding: 4px 8px; font-size: 12px; color: #dc2626; background: #fef2f2; border-radius: 6px; }
-.mv-in { display: flex; gap: 6px; align-items: flex-end; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #e5e7eb; }
+.mv-in { display: flex; gap: 6px; align-items: flex-end; padding: 8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); background: #fff; border-top: 1px solid #e5e7eb; }
 .mv-in textarea { flex: 1; resize: none; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; max-height: 96px; }
 .mv-btn { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 10px; background: #f9fafb; font-size: 13px; }
 .mv-btn.rec { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
@@ -314,4 +314,10 @@ async function newSession() {
 .mv-guide-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 @keyframes pose-blink { 50% { opacity: .55; } }
 .mv-btn:disabled { opacity: .6; }
+@media (orientation: landscape) {
+  .mv-bar { padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: 4px; }
+  .mv-list { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+  .mv-mask { padding-left: calc(20px + env(safe-area-inset-left)); padding-right: calc(20px + env(safe-area-inset-right)); }
+  .mv-guide { margin-left: env(safe-area-inset-left); margin-right: env(safe-area-inset-right); }
+}
 </style>

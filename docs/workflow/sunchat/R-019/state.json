@@ -115,7 +115,10 @@
       "id": "3",
       "goal": "viewport meta + safe-area 补边 + 横屏媒体查询(变更清单 #1/#2/#8)",
       "module": "mobile-pair",
-      "status": "pending",
+      "status": "done",
+      "verified": true,
+      "evidence": "static_assert.sh SA-2+SA-3 worktree FAIL=0;负对照 97ba244a FAIL=8 必红;index.html diff=仅第 6 行 1 行;canary 8–67 diff 逐字节一致;npm run build ✓6.21s",
+      "finished_at": "2026-12-24T09:33:00+08:00",
       "context": [
         "R-019/design-change.md",
         "R-019/modules/mobile-pair.md",
@@ -225,7 +228,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "97ba244a98ed07d38a18ed0cae67468287f6901e",
+    "last_pushed_commit": "9247aba5b0296a57d1ea56e28ac0f0ee597c3af9",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -331,6 +334,23 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:c67f96920 pending=1 sample_bytes=7611 diff_bytes=9932 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-24T09:30:08+08:00",
+      "node": "step-2 壳高度双声明推送(4 源文件+static_assert.sh+state 9247aba5)",
+      "range": "97ba244a98ed07d38a18ed0cae67468287f6901e..9247aba5b0296a57d1ea56e28ac0f0ee597c3af9",
+      "range_endpoints_verified": {
+        "base": "97ba244a98ed07d38a18ed0cae67468287f6901e",
+        "head": "9247aba5b0296a57d1ea56e28ac0f0ee597c3af9",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 9247aba5b0296a57d1ea56e28ac0f0ee597c3af9"
+      },
+      "pending": 1,
+      "pending_readback": "git rev-list --count 97ba244a..HEAD → 1",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:97ba244a9 pending=1 sample_bytes=3580 diff_bytes=7176 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
     }
   ],
   "updated_at": "2026-12-24T09:30:30+08:00"

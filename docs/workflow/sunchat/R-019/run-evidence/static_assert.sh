@@ -52,5 +52,30 @@ block_has() { # $1=file $2=selector
 grep '^\.mv {' "$MV" | grep -q 'height: 100vh;' && grep '^\.mv {' "$MV" | grep -q 'height: 100dvh;' \
   && pass "SA-2d .mv 双声明(vh 回退+dvh)" || fail "SA-2d .mv 双声明(vh 回退+dvh)"
 
+# ---- SA-3 viewport meta + safe-area 补边 + 横屏(变更清单 #1/#2/#8)----
+# SA-3a: meta 第 6 行含 viewport-fit=cover;canary 8–67 仍完整(git diff 行数=1 另行核对)
+if sed -n '6p' "$IDX" | grep -q 'viewport-fit=cover' \
+   && sed -n '8p' "$IDX" | grep -q 'R-016' \
+   && sed -n '8,67p' "$IDX" | grep -q "send('page.canary', 'inline-boot')" \
+   && sed -n '67p' "$IDX" | grep -qx '    </script>'; then
+  pass "SA-3a meta:6 viewport-fit=cover + canary 8–67 不触"
+else
+  fail "SA-3a meta:6 viewport-fit=cover + canary 8–67 不触"
+fi
+# SA-3b: .mv-bar 含 safe-area-inset-top
+grep '^\.mv-bar {' "$MV" | grep -q 'safe-area-inset-top' \
+  && pass "SA-3b .mv-bar inset-top" || fail "SA-3b .mv-bar inset-top"
+# SA-3c: .mv-in 含 safe-area-inset-left+right
+grep '^\.mv-in {' "$MV" | grep -q 'safe-area-inset-left' && grep '^\.mv-in {' "$MV" | grep -q 'safe-area-inset-right' \
+  && pass "SA-3c .mv-in inset-left+right" || fail "SA-3c .mv-in inset-left+right"
+# SA-3d: @media (orientation: landscape) 在位且含横向 safe-area
+if grep -q '@media (orientation: landscape)' "$MV" \
+   && sed -n '/@media (orientation: landscape)/,/^}/p' "$MV" | grep -q 'safe-area-inset-left' \
+   && sed -n '/@media (orientation: landscape)/,/^}/p' "$MV" | grep -q 'safe-area-inset-right'; then
+  pass "SA-3d 横屏媒体查询+横向 safe-area"
+else
+  fail "SA-3d 横屏媒体查询+横向 safe-area"
+fi
+
 echo "— static_assert[$LABEL] @ sunchat/R-019: FAIL=$FAIL"
 [ "$FAIL" = 0 ]

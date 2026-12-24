@@ -1,0 +1,40 @@
+{
+  "req_id": "R-020",
+  "req_type": "iteration",
+  "base_requirements": ["R-001", "R-006", "R-008", "R-013"],
+  "project": "sunchat",
+  "phase": "expand",
+  "gates": [],
+  "clarifications": [
+    {"id": "Q-1", "topic": "通道选择粒度(env 静态 / model_config.json 运行时热切)", "status": "open"},
+    {"id": "Q-2", "topic": "图片对话与向量嵌入两条路在无提供方前提下的处置", "status": "open"},
+    {"id": "Q-3", "topic": "reasoning_content 展示策略", "status": "open"},
+    {"id": "Q-4", "topic": "默认通道取值(compat 默认 / ollama 保持默认)", "status": "open"},
+    {"id": "Q-5", "topic": "max_tokens 发送策略(reasoning 计入 completion)", "status": "open"}
+  ],
+  "modules": [],
+  "steps": [],
+  "analyses": [
+    {"id": "A-1", "topic": "LLM 调用面与 :11435 兼容能力取证", "file": "analysis.md", "date": "2026-12-24", "status": "closed"}
+  ],
+  "requirements_version": 1,
+  "change_count": 0,
+  "escalated_from_micro": false,
+  "risks": [
+    {"id": "R-1", "desc": "reasoning token 计入 completion_tokens,小 max_tokens 会让可见 content 返回空串", "level": "中", "status": "open", "evidence": "A-1/E9", "mitigation": "适配层不沿用低 max_tokens;按 reasoning 预算放大或不发送"},
+    {"id": "R-2", "desc": "compat 服务无 /api/tags 与 /api/show,仅改 LLM_API_URL 会破坏 model_manager 可用性/清单探测", "level": "高", "status": "open", "evidence": "A-1/E6,E7,E8", "mitigation": "通道抽象:清单与探活走 /v1/models 的通道实现"},
+    {"id": "R-3", "desc": "compat 只发布 id=local,而运行时 model_config.json 是 Ollama 风格 org/name:tag,名称不通导致拒答或错模型", "level": "中", "status": "open", "evidence": "A-1/E5,E12", "mitigation": "模型名映射决策 + 单测覆盖"},
+    {"id": "R-4", "desc": "图片对话(R-008/R-010)与嵌入在两服务上均无可用提供方,范围处理不当会扩大用户可见降级", "level": "中", "status": "open", "evidence": "A-1/E10,E11", "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定"},
+    {"id": "R-5", "desc": "双通道并存造成行为分叉与测试矩阵翻倍", "level": "中", "status": "open", "evidence": "A-1/C7", "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"},
+    {"id": "R-6", "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求", "level": "低", "status": "open", "evidence": "A-1/C8", "mitigation": "显式失败+可重试,不做静默重连"}
+  ],
+  "repo": {
+    "created": true,
+    "remote": "origin",
+    "branch": "main",
+    "last_pushed_commit": "fa44e299",
+    "push_pending": false,
+    "adopted_at_commit": null
+  },
+  "updated_at": "2026-12-24T00:00:00+08:00"
+}

@@ -1,6 +1,6 @@
 # sunchat 需求台账
 
-当前需求 ID:R-019(plan_confirmed 已过→execute) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-020 |
+当前需求 ID:R-020(LLM OpenAI 兼容通道,expand) | R-019 仍 active(execute 6/6 步已完成,归档节点待确认) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-021 |
 设计基线:见 baseline.md
 
 ## 需求历史
@@ -32,6 +32,7 @@
 | R-017 | 跑步姿态分析(密帧+MediaPipe关键点+量化指标+VLM教练报告) | feature | active | - | 2026-09-13 |
 | R-018 | 跑姿抽帧朝向归一化(以人体头脚轴为基准,修 R-017/R-11 横躺量错轴) | bugfix | active | - | 2026-09-26 |
 | R-019 | 聊天界面响应式移动端适配(自动适应各种手机) | iteration | active | mobile-pair 增量(design-change,归档回写) | 2026-12-23~ |
+| R-020 | LLM OpenAI 兼容通道(:11435 local-llm-manager,修主链路 P0) | iteration | active | - | 2026-12-24~ |
 
 ## 需求间依赖与遗留提示
 - R-017 step-8(真人实拍对账)自 2026-09-26 起**前置依赖 R-018**:抽帧未做朝向归一化,
@@ -39,6 +40,12 @@
   R-017/state.risks[R-11] occurred)。R-018 落地后再回到 R-017 step-8 完成实拍对账与归档。
 - ⚠同族遗留(未立需求):`backend/core/video.py`(R-010 视频对话抽帧路)同样不做朝向
   归一化,竖拍视频喂 VL 模型时帧内人亦非正立。改动波及全部视频对话,建议单立需求
-  (2026-12-23:原建议的 R-019 已被"聊天界面响应式移动端适配"占用,该项若立项为 R-020)。
+  (2026-12-23:原建议的 R-019 已被"聊天界面响应式移动端适配"占用;2026-12-24:R-020 已
+  分配给"LLM OpenAI 兼容通道",本项预指改 **R-021**,见 R-020/decisions.md [D-020-005])。
 - R-019(聊天界面响应式移动端适配)基于 R-014/R-015 mobile-pair 基线增量设计;
   与 R-016(mobileDiag canary)、R-017(/m 🏃分析按钮)共存,改动不得破坏诊断通道与姿态埋点。
+- R-020(LLM OpenAI 兼容通道)基于 R-001(调用路与 SSE 契约)、R-006(超时与降级)、
+  R-008(图片对话)、R-013(日志体系)做增量设计;只迁移文本对话(含 Agent 工具调用),
+  图片/视频对话与向量嵌入不移植(两服务均无提供方,取证 R-020/analysis.md A-1/E10,E11)。
+  不改前端(含 R-019 `/m`)、不改鉴权;改动面 `core/llm.py`、`core/model_manager.py`、
+  `config.py` + 新增通道模块。

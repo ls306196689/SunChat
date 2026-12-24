@@ -3,21 +3,21 @@
   "req_type": "iteration",
   "base_requirements": ["R-001", "R-006", "R-008", "R-013"],
   "project": "sunchat",
-  "phase": "expand",
+  "phase": "clarify",
   "gates": [],
   "clarifications": [
-    {"id": "Q-1", "topic": "通道选择粒度(env 静态 / model_config.json 运行时热切)", "status": "open"},
-    {"id": "Q-2", "topic": "图片对话与向量嵌入两条路在无提供方前提下的处置", "status": "open"},
-    {"id": "Q-3", "topic": "reasoning_content 展示策略", "status": "open"},
-    {"id": "Q-4", "topic": "默认通道取值(compat 默认 / ollama 保持默认)", "status": "open"},
-    {"id": "Q-5", "topic": "max_tokens 发送策略(reasoning 计入 completion)", "status": "open"}
+    {"id": "Q-1", "topic": "通道选择粒度(env 静态 / model_config.json 运行时热切)", "status": "closed", "decision": "D-020-009", "answer": "model_config.json 的 llm_channel 键运行时热切,改配置不重启;env 只承载端点 URL 等值"},
+    {"id": "Q-2", "topic": "图片对话与向量嵌入两条路在无提供方前提下的处置", "status": "closed", "decision": "D-020-010", "answer": "显式标记不可用 + 可读提示(FR-11);代码路径不删不改,入口能力判定 + evt 日志;不假可用"},
+    {"id": "Q-3", "topic": "reasoning_content 展示策略", "status": "closed", "decision": "D-020-011", "answer": "丢弃,不并入可见 content、不下发前端;只把 reasoning token 计数写 evt 日志"},
+    {"id": "Q-4", "topic": "默认通道取值(compat 默认 / ollama 保持默认)", "status": "closed", "decision": "D-020-012", "answer": "默认 openai_compatible(:11435);ollama 保留为显式可回退通道"},
+    {"id": "Q-5", "topic": "max_tokens 发送策略(reasoning 计入 completion)", "status": "closed", "decision": "D-020-013", "answer": "发送 max(既有配置值, 下限),下限默认 4096 且可配置;单测覆盖三档边界"}
   ],
   "modules": [],
   "steps": [],
   "analyses": [
     {"id": "A-1", "topic": "LLM 调用面与 :11435 兼容能力取证", "file": "analysis.md", "date": "2026-12-24", "status": "closed"}
   ],
-  "requirements_version": 1,
+  "requirements_version": 2,
   "change_count": 0,
   "escalated_from_micro": false,
   "risks": [
@@ -57,5 +57,5 @@
       "note": "按硬规则 15:推送未成功,不记水位;last_pushed_commit 保持 4b08ff41(API 回读的远端真值)。连续 3 次同因(443 静默挂起)停手,不再重试。附带处置:本地 refs/remotes/origin/master 原停在 560bb25f(显式 URL 推送不推进 tracking ref),已按 API 回读值 git update-ref 对齐到 4b08ff41,使 origin/master..HEAD --count 从虚高的 4 回落到真值 1;该操作仅改本地引用,未接触远端(见 decisions D-020-008)。"
     }
   ],
-  "updated_at": "2026-12-24T19:20:00+08:00"
+  "updated_at": "2026-12-24T20:10:00+08:00"
 }

@@ -27,14 +27,15 @@
     {"id": "R-4", "desc": "图片对话(R-008/R-010)与嵌入在两服务上均无可用提供方,范围处理不当会扩大用户可见降级", "level": "中", "status": "open", "evidence": "A-1/E10,E11", "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定"},
     {"id": "R-5", "desc": "双通道并存造成行为分叉与测试矩阵翻倍", "level": "中", "status": "open", "evidence": "A-1/C7", "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"},
     {"id": "R-6", "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求", "level": "低", "status": "open", "evidence": "A-1/C8", "mitigation": "显式失败+可重试,不做静默重连"},
-    {"id": "R-7", "desc": "state.repo 曾记 last_pushed_commit=fa44e299 / branch=main,与 git 真相(master、origin/master=560bb25f)不符;该值会把 pre-push 基线抬到未推提交,使敏感自检漏扫 fa44e299 的新增行(fail-open)", "level": "中", "status": "closed", "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream", "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"}
+    {"id": "R-7", "desc": "state.repo 曾记 last_pushed_commit=fa44e299 / branch=main,与 git 真相(master、origin/master=560bb25f)不符;该值会把 pre-push 基线抬到未推提交,使敏感自检漏扫 fa44e299 的新增行(fail-open)", "level": "中", "status": "closed", "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream", "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"},
+    {"id": "R-8", "desc": "github.com:443 的 git 传输通道不可达(api.github.com 同刻可用),导致记账提交 05b41c0a 无法推送;欠账期间本地 HEAD 与远端不一致,若继续提交会扩大待推面", "level": "低", "status": "open", "evidence": "curl https://api.github.com/... → 200 / 1.03s;bash /dev/tcp/github.com/443 → 8s 内连接失败;git ls-remote/fetch/push 三次 exit 124 零输出;git rev-list origin/master..HEAD --count=1", "mitigation": "push_pending=true 挂账,后续会话按 git-hub §push 重试;远端水位以 GitHub API 读值为准而非本地 refs/remotes;网络恢复前先完成不依赖推送的文档工作"}
   ],
   "repo": {
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
     "last_pushed_commit": "4b08ff411f543163a8355bf6f05f5d094de222ce",
-    "push_pending": false,
+    "push_pending": true,
     "adopted_at_commit": null
   },
   "push_log": [
@@ -45,7 +46,16 @@
       "evidence": "git ls-remote https://github.com/ls306196689/SunChat.git refs/heads/master → 4b08ff411f543163a8355bf6f05f5d094de222ce",
       "pre_push_check": "base=last_pushed_commit:560bb25f4 pending=3 → CLEAN(FAIL=0)",
       "note": "本次推送 sweep 了 1e6605a6 + fa44e299 + 4b08ff41 三条待推提交(fa44e299 此前从未真正推送,见 D-020-007)。记账提交本身为自我指涉残余项,下次推送 sweep。"
+    },
+    {
+      "at": "2026-12-24",
+      "range": "4b08ff411f543163a8355bf6f05f5d094de222ce..05b41c0a(待推,未成功)",
+      "result": "FAIL",
+      "evidence": "三次尝试均 exit 124 零输出(git ls-remote / git fetch / GIT_TERMINAL_PROMPT=0 timeout 90 git push <url> master:master);git push 前 pre-push 已通过(base=last_pushed_commit:4b08ff411 pending=1 → CLEAN(FAIL=0));curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=4b08ff411f543163a8355bf6f05f5d094de222ce;bash /dev/tcp/github.com/443 → 8s 内失败;getent hosts github.com → 140.82.121.3,api.github.com → 140.82.121.5",
+      "pre_push_check": "base=last_pushed_commit:4b08ff411 pending=1 → CLEAN(FAIL=0)",
+      "evidence_missing": "",
+      "note": "按硬规则 15:推送未成功,不记水位;last_pushed_commit 保持 4b08ff41(API 回读的远端真值)。连续 3 次同因(443 静默挂起)停手,不再重试。附带处置:本地 refs/remotes/origin/master 原停在 560bb25f(显式 URL 推送不推进 tracking ref),已按 API 回读值 git update-ref 对齐到 4b08ff41,使 origin/master..HEAD --count 从虚高的 4 回落到真值 1;该操作仅改本地引用,未接触远端(见 decisions D-020-008)。"
     }
   ],
-  "updated_at": "2026-12-24T18:40:00+08:00"
+  "updated_at": "2026-12-24T19:20:00+08:00"
 }

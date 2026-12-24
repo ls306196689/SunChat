@@ -13,6 +13,8 @@
 
 - [D-020-007] 2026-12-24 记账水位纠正(风险 R-7 关闭): **`state.repo` 三值按 git 真相改写 —— `remote` → `https://github.com/ls306196689/SunChat.git`、`branch` → `master`、`last_pushed_commit` → `560bb25f4a9081e044b86f610d91f2dd9af579c2`**。理由: 原记 `remote:"origin"` / `branch:"main"` / `last_pushed_commit:"fa44e299"` 三项均与可回读的 git 状态矛盾(本地分支是 master 且无 upstream;唯一远端引用 `refs/remotes/origin/master` = `560bb25f`;`fa44e299` 经 `git merge-base --is-ancestor fa44e299 origin/master` 判定**非祖先**,即其提交说明里的"push 记账"并未真正推送)。该错误水位有实际危害: `compliance/engine.py` 的 `pending_base()` 链序是 adopted_at_commit → `@{u}` → `last_pushed_commit`,本仓无 upstream 使链落到第三项,于是敏感自检基线被抬到未推提交 `fa44e299`、只扫 `pending=1`,静默漏掉 `fa44e299` 自身的新增行(fail-open)。改后 `git rev-list 560bb25f..HEAD --count` = 2,两条待推提交(`1e6605a6` + `fa44e299`)全部进入扫描面。放弃: 设 upstream(会给 master 引入远端耦合,超出本次范围)、记 `adopted_at_commit`(语义是"迁入基线",本次不是迁仓)。
 
+- [D-020-008] 2026-12-24 推送欠账与 tracking ref 对齐: **`05b41c0a` 挂 `push_pending=true`,本地 `refs/remotes/origin/master` 按 GitHub API 回读值对齐到 `4b08ff41`**。理由: 连续三次推送(`ls-remote`/`fetch`/`push`,末次显式 URL + `timeout 90`)均 exit 124 且零输出,同因即"到 `github.com:443` 的 TCP 连接在 8 s 内失败",而同一时刻 `api.github.com` 返回 200/~1.03 s —— 故障面是 git 传输端点而非整体网络,继续重试无信息增量,按"连续 3 次同因停手"停止。远端水位以 API 读值 `object.sha=4b08ff41` 为权威证据(不靠本地引用),故 `last_pushed_commit` 保持 `4b08ff41`、真实欠账 = 1 条(`05b41c0a`)。附带修正: 因 D-020-007 有意不设 upstream,推送用显式 URL 完成,**不会**推进 tracking ref,于是 `origin/master` 停在 `560bb25f`、`origin/master..HEAD --count` 虚报 4;`git update-ref refs/remotes/origin/master 4b08ff41` 后回落到 1,使后续会话的 `origin/<branch>` 回读与 API 真值一致。放弃: 第四次重试(同因、无新证据)、设 upstream(仍超范围)、把未成功的推送记为成功(违反硬规则 15)。
+
 ## 澄清阶段(clarify)
 
-(待 Q-1~Q-5 逐条裁定后追加 D-020-008 起)
+(待 Q-1~Q-5 逐条裁定后追加 D-020-009 起)

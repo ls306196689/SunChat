@@ -11,6 +11,8 @@
 - [D-020-005] 2026-12-24 编号冲突处置: **`core/video.py` 朝向归一化遗留项改预指 R-021**。理由: `INDEX.md:42` 原把该项预指为 R-020,而 R-020 已按 `references/req-id.md` 自增规则(历史表最大 R-019 + 1)分配给本次兼容通道;预指非正式分配,冲突由此产生。处置随本次 INDEX 写盘同批落地,`analysis.md §矛盾归因` 的记录与实际 diff 对齐。放弃: 让本次需求占用"历史表已预指"的编号(会打乱 R-019/R-020 的既成事实与已提交文档)。
 - [D-020-006] 2026-12-24 单测解释器(AC-2 硬门禁前置): **`/home/user/miniconda3/bin/python -m pytest`**。理由: 仓内无项目虚拟环境(A-1 未找到项:仓库外无 `pyvenv.cfg`),`/usr/bin/python3 -m pytest` 实测 `No module named pytest`,而后端 uvicorn(pid 1268)正跑在 `/home/user/miniconda3/bin/python`(3.10.14,含 pytest 9.0.3)上;AC-2 与 AC-7 的"全绿"必须绑定可回读的解释器,否则"跑不了"会被误记为"跑过了"。放弃: 新建 venv(为一条命令引入新的环境维护面)、用系统 python(无 pytest,只能得到假失败)。
 
+- [D-020-007] 2026-12-24 记账水位纠正(风险 R-7 关闭): **`state.repo` 三值按 git 真相改写 —— `remote` → `https://github.com/ls306196689/SunChat.git`、`branch` → `master`、`last_pushed_commit` → `560bb25f4a9081e044b86f610d91f2dd9af579c2`**。理由: 原记 `remote:"origin"` / `branch:"main"` / `last_pushed_commit:"fa44e299"` 三项均与可回读的 git 状态矛盾(本地分支是 master 且无 upstream;唯一远端引用 `refs/remotes/origin/master` = `560bb25f`;`fa44e299` 经 `git merge-base --is-ancestor fa44e299 origin/master` 判定**非祖先**,即其提交说明里的"push 记账"并未真正推送)。该错误水位有实际危害: `compliance/engine.py` 的 `pending_base()` 链序是 adopted_at_commit → `@{u}` → `last_pushed_commit`,本仓无 upstream 使链落到第三项,于是敏感自检基线被抬到未推提交 `fa44e299`、只扫 `pending=1`,静默漏掉 `fa44e299` 自身的新增行(fail-open)。改后 `git rev-list 560bb25f..HEAD --count` = 2,两条待推提交(`1e6605a6` + `fa44e299`)全部进入扫描面。放弃: 设 upstream(会给 master 引入远端耦合,超出本次范围)、记 `adopted_at_commit`(语义是"迁入基线",本次不是迁仓)。
+
 ## 澄清阶段(clarify)
 
-(待 Q-1~Q-5 逐条裁定后追加 D-020-007 起)
+(待 Q-1~Q-5 逐条裁定后追加 D-020-008 起)

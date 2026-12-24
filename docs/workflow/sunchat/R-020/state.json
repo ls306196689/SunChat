@@ -26,15 +26,16 @@
     {"id": "R-3", "desc": "compat 只发布 id=local,而运行时 model_config.json 是 Ollama 风格 org/name:tag,名称不通导致拒答或错模型", "level": "中", "status": "open", "evidence": "A-1/E5,E12", "mitigation": "模型名映射决策 + 单测覆盖"},
     {"id": "R-4", "desc": "图片对话(R-008/R-010)与嵌入在两服务上均无可用提供方,范围处理不当会扩大用户可见降级", "level": "中", "status": "open", "evidence": "A-1/E10,E11", "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定"},
     {"id": "R-5", "desc": "双通道并存造成行为分叉与测试矩阵翻倍", "level": "中", "status": "open", "evidence": "A-1/C7", "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"},
-    {"id": "R-6", "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求", "level": "低", "status": "open", "evidence": "A-1/C8", "mitigation": "显式失败+可重试,不做静默重连"}
+    {"id": "R-6", "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求", "level": "低", "status": "open", "evidence": "A-1/C8", "mitigation": "显式失败+可重试,不做静默重连"},
+    {"id": "R-7", "desc": "state.repo 曾记 last_pushed_commit=fa44e299 / branch=main,与 git 真相(master、origin/master=560bb25f)不符;该值会把 pre-push 基线抬到未推提交,使敏感自检漏扫 fa44e299 的新增行(fail-open)", "level": "中", "status": "closed", "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream", "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"}
   ],
   "repo": {
     "created": true,
-    "remote": "origin",
-    "branch": "main",
-    "last_pushed_commit": "fa44e299",
+    "remote": "https://github.com/ls306196689/SunChat.git",
+    "branch": "master",
+    "last_pushed_commit": "560bb25f4a9081e044b86f610d91f2dd9af579c2",
     "push_pending": false,
     "adopted_at_commit": null
   },
-  "updated_at": "2026-12-24T00:00:00+08:00"
+  "updated_at": "2026-12-24T18:16:05+08:00"
 }

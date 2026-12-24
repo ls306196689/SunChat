@@ -28,14 +28,14 @@
     {"id": "R-5", "desc": "双通道并存造成行为分叉与测试矩阵翻倍", "level": "中", "status": "open", "evidence": "A-1/C7", "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"},
     {"id": "R-6", "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求", "level": "低", "status": "open", "evidence": "A-1/C8", "mitigation": "显式失败+可重试,不做静默重连"},
     {"id": "R-7", "desc": "state.repo 曾记 last_pushed_commit=fa44e299 / branch=main,与 git 真相(master、origin/master=560bb25f)不符;该值会把 pre-push 基线抬到未推提交,使敏感自检漏扫 fa44e299 的新增行(fail-open)", "level": "中", "status": "closed", "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream", "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"},
-    {"id": "R-8", "desc": "github.com:443 的 git 传输通道不可达(api.github.com 同刻可用),导致记账提交 05b41c0a 无法推送;欠账期间本地 HEAD 与远端不一致,若继续提交会扩大待推面", "level": "低", "status": "open", "evidence": "curl https://api.github.com/... → 200 / 1.03s;bash /dev/tcp/github.com/443 → 8s 内连接失败;git ls-remote/fetch/push 三次 exit 124 零输出;git rev-list origin/master..HEAD --count=1", "mitigation": "push_pending=true 挂账,后续会话按 git-hub §push 重试;远端水位以 GitHub API 读值为准而非本地 refs/remotes;网络恢复前先完成不依赖推送的文档工作"}
+    {"id": "R-8", "desc": "github.com:443 的 git 传输通道不可达(api.github.com 同刻可用),导致记账提交 05b41c0a 无法推送;欠账期间本地 HEAD 与远端不一致,若继续提交会扩大待推面", "level": "低", "status": "closed", "evidence": "阻塞面已消:GIT_TERMINAL_PROMPT=0 timeout 120 git push <url> master:master → 输出 `4b08ff41..1d5653d6  master -> master`,PUSH_EXIT=0(3 条待推提交 05b41c0a+304ccb10+1d5653d6 全部上远端);回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=1d5653d6d6e02f75d9fb9084c56088b117b8c994,与 git rev-parse HEAD 逐字符一致。残留观察:推送后 git ls-remote 同一 URL 仍 exit 124 零输出,git 传输面时好时坏,远端水位判定继续以 API 回读为权威(见 push_log[2])", "mitigation": "原缓解措施已执行完毕:push_pending 挂账期间未继续扩大提交面,网络恢复后一次性 sweep 3 条;后续推送仍按 git-hub §push 走"自检→push→API/ls-remote 回读"次序,ls-remote 挂起时改用 api.github.com git/ref 读值"}
   ],
   "repo": {
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "4b08ff411f543163a8355bf6f05f5d094de222ce",
-    "push_pending": true,
+    "last_pushed_commit": "1d5653d6d6e02f75d9fb9084c56088b117b8c994",
+    "push_pending": false,
     "adopted_at_commit": null
   },
   "push_log": [
@@ -55,7 +55,15 @@
       "pre_push_check": "base=last_pushed_commit:4b08ff411 pending=1 → CLEAN(FAIL=0)",
       "evidence_missing": "",
       "note": "按硬规则 15:推送未成功,不记水位;last_pushed_commit 保持 4b08ff41(API 回读的远端真值)。连续 3 次同因(443 静默挂起)停手,不再重试。附带处置:本地 refs/remotes/origin/master 原停在 560bb25f(显式 URL 推送不推进 tracking ref),已按 API 回读值 git update-ref 对齐到 4b08ff41,使 origin/master..HEAD --count 从虚高的 4 回落到真值 1;该操作仅改本地引用,未接触远端(见 decisions D-020-008)。"
+    },
+    {
+      "at": "2026-12-24",
+      "range": "4b08ff411f543163a8355bf6f05f5d094de222ce..1d5653d6d6e02f75d9fb9084c56088b117b8c994",
+      "result": "SUCCESS",
+      "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  4b08ff41..1d5653d6  master -> master` + PUSH_EXIT=0;回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=1d5653d6d6e02f75d9fb9084c56088b117b8c994;git rev-parse HEAD → 1d5653d6d6e02f75d9fb9084c56088b117b8c994(与远端逐字符一致);git rev-list 4b08ff411..HEAD --count → 3",
+      "pre_push_check": "base=last_pushed_commit:4b08ff411 pending=3 → CLEAN(FAIL=0)",
+      "note": "网络恢复后一次性 sweep 全部欠账 3 条(05b41c0a 推送记账 + 304ccb10 推送失败记账 + 1d5653d6 澄清结论回写),push_pending 清零、风险 R-8 关闭。取据方式说明:推送成功后 git ls-remote 同一 URL 仍 exit 124 零输出,故远端水位以 api.github.com git/ref 回读值为权威证据(硬规则 15 的"一条命令可回读"由该 curl + python 取 object.sha 满足),未把 ls-remote 超时当作推送失败的证据——push 自身 exit 0 且远端 sha 已推进。本次记账提交(含本条 push_log 的提交)是自我指涉残余项:若后续推送它,水位以那次回读为准;在此之前 last_pushed_commit=1d5653d6 相对远端真值只会保守落后、不会虚高(fail-safe 方向)。附带处置:本地 refs/remotes/origin/master 仍停在 4b08ff41(显式 URL 推送不推进 tracking ref),按 API 回读值 git update-ref 对齐到 1d5653d6,仅改本地引用。"
     }
   ],
-  "updated_at": "2026-12-24T20:10:00+08:00"
+  "updated_at": "2026-12-24T20:40:00+08:00"
 }

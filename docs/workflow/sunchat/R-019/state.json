@@ -237,8 +237,8 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "de0310a33a479d1695520717a89e6290c16be643",
-    "push_pending": true,
+    "last_pushed_commit": "560bb25f4a9081e044b86f610d91f2dd9af579c2",
+    "push_pending": false,
     "adopted_at_commit": null
   },
   "push_attempts": [
@@ -428,7 +428,24 @@
       "result": "FAILED_RETRY",
       "push_exit": 128,
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:de0310a33 pending=1 sample_bytes=6273 diff_bytes=8632 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0\n— push 失败:第1次 GnuTLS recv error(-110);第2次(后台)Failed to connect github.com port 443 after 134070ms;ls-remote/curl 探测同挂(同因第2次,3 次上限内待网络恢复重试)"
+    },
+    {
+      "at": "2026-12-24T09:44:18+08:00",
+      "node": "step-6 推送重试成功(网络恢复后,含 FAILED_RETRY 记账 26aedb8f+560bb25f)",
+      "range": "de0310a33a479d1695520717a89e6290c16be643..560bb25f4a9081e044b86f610d91f2dd9af579c2",
+      "range_endpoints_verified": {
+        "base": "de0310a33a479d1695520717a89e6290c16be643",
+        "head": "560bb25f4a9081e044b86f610d91f2dd9af579c2",
+        "head_equals_HEAD": true,
+        "head_equals_remote": true,
+        "remote_verified_by": "git ls-remote origin refs/heads/master → 560bb25f4a9081e044b86f610d91f2dd9af579c2"
+      },
+      "pending": 2,
+      "pending_readback": "git rev-list --count de0310a3..HEAD → 2",
+      "result": "SUCCESS",
+      "push_exit": 0,
+      "evidence": "[PASS] T-COMMIT-RNNN 2条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:de0310a33 pending=2 sample_bytes=7434 diff_bytes=10992 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0\n(重试前自检;FAILED_RETRY 后网络恢复,ls-remote 探测器报 NET_RECOVERED)"
     }
   ],
-  "updated_at": "2026-12-24T09:58:00+08:00"
+  "updated_at": "2026-12-24T09:44:18+08:00"
 }

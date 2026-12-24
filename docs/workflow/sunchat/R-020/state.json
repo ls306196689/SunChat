@@ -33,9 +33,19 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "560bb25f4a9081e044b86f610d91f2dd9af579c2",
+    "last_pushed_commit": "4b08ff411f543163a8355bf6f05f5d094de222ce",
     "push_pending": false,
     "adopted_at_commit": null
   },
-  "updated_at": "2026-12-24T18:16:05+08:00"
+  "push_log": [
+    {
+      "at": "2026-12-24",
+      "range": "560bb25f4a9081e044b86f610d91f2dd9af579c2..4b08ff411f543163a8355bf6f05f5d094de222ce",
+      "result": "SUCCESS",
+      "evidence": "git ls-remote https://github.com/ls306196689/SunChat.git refs/heads/master → 4b08ff411f543163a8355bf6f05f5d094de222ce",
+      "pre_push_check": "base=last_pushed_commit:560bb25f4 pending=3 → CLEAN(FAIL=0)",
+      "note": "本次推送 sweep 了 1e6605a6 + fa44e299 + 4b08ff41 三条待推提交(fa44e299 此前从未真正推送,见 D-020-007)。记账提交本身为自我指涉残余项,下次推送 sweep。"
+    }
+  ],
+  "updated_at": "2026-12-24T18:40:00+08:00"
 }

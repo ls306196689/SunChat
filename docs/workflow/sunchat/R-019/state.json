@@ -238,7 +238,7 @@
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
     "last_pushed_commit": "de0310a33a479d1695520717a89e6290c16be643",
-    "push_pending": false,
+    "push_pending": true,
     "adopted_at_commit": null
   },
   "push_attempts": [
@@ -411,7 +411,24 @@
       "result": "SUCCESS",
       "push_exit": 0,
       "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:dbc37dfa4 pending=1 sample_bytes=3348 diff_bytes=6982 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0"
+    },
+    {
+      "at": "2026-12-24T09:58:00+08:00",
+      "node": "step-6 全量验收推送(06-acceptance.md+sa6-harness+state 26aedb8f)——网络级中断",
+      "range": "de0310a33a479d1695520717a89e6290c16be643..26aedb8f(HEAD,未达远端)",
+      "range_endpoints_verified": {
+        "base": "de0310a33a479d1695520717a89e6290c16be643",
+        "head": "26aedb8f(本地 HEAD;远端停 de0310a3)",
+        "head_equals_HEAD": true,
+        "head_equals_remote": false,
+        "remote_verified_by": "git push origin master ×2 失败 + git ls-remote/curl github.com 均超时(443 网络级中断)"
+      },
+      "pending": 1,
+      "pending_readback": "git rev-list --count de0310a3..HEAD → 1",
+      "result": "FAILED_RETRY",
+      "push_exit": 128,
+      "evidence": "[PASS] T-COMMIT-RNNN 1条规范\n[PASS] R009-PRE-PUSH base=last_pushed_commit:de0310a33 pending=1 sample_bytes=6273 diff_bytes=8632 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中)\n— 节点 pre-push @ sunchat/R-019: FAIL=0\n— push 失败:第1次 GnuTLS recv error(-110);第2次(后台)Failed to connect github.com port 443 after 134070ms;ls-remote/curl 探测同挂(同因第2次,3 次上限内待网络恢复重试)"
     }
   ],
-  "updated_at": "2026-12-24T09:55:00+08:00"
+  "updated_at": "2026-12-24T09:58:00+08:00"
 }

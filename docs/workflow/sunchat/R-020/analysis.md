@@ -34,6 +34,8 @@
 
 > 未找到项:未找到(检索式:`backend/` Grep `LLM_PROVIDER|provider_channel|chat_backend`)现有通道开关;未找到(检索式:`/home/user/miniconda3` 之外)`pyvenv.cfg` 项目虚拟环境。
 
+> 路径校正(2026-12-26,架构阶段复核):E1/E2 的出处应写 **`backend/core/llm.py`** 与 **`backend/core/model_manager.py`** —— 仓内布局是 `backend/core/…` 与 `backend/app/config.py` 并列,`find backend -name llm.py` 只命中 `backend/core/llm.py` 与 `backend/core/agent/llm.py`。行号与摘录内容不变,A-2 起按真路径引用。
+
 ### 结论
 
 | # | 结论 | 依赖证据# |

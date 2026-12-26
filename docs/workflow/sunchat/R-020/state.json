@@ -8,7 +8,7 @@
     "R-013"
   ],
   "project": "sunchat",
-  "phase": "requirements",
+  "phase": "architecture",
   "gates": [
     {
       "gate": "requirements_confirmed",
@@ -82,7 +82,9 @@
       "level": "中",
       "status": "open",
       "evidence": "A-1/E9",
-      "mitigation": "适配层不沿用低 max_tokens;按 reasoning 预算放大或不发送"
+      "mitigation": "适配层不沿用低 max_tokens;按 reasoning 预算放大或不发送",
+      "prob": "高",
+      "impact": "中"
     },
     {
       "id": "R-2",
@@ -90,7 +92,9 @@
       "level": "高",
       "status": "open",
       "evidence": "A-1/E6,E7,E8",
-      "mitigation": "通道抽象:清单与探活走 /v1/models 的通道实现"
+      "mitigation": "通道抽象:清单与探活走 /v1/models 的通道实现",
+      "prob": "高",
+      "impact": "高"
     },
     {
       "id": "R-3",
@@ -98,7 +102,9 @@
       "level": "中",
       "status": "open",
       "evidence": "A-1/E5,E12",
-      "mitigation": "模型名映射决策 + 单测覆盖"
+      "mitigation": "模型名映射决策 + 单测覆盖",
+      "prob": "高",
+      "impact": "中"
     },
     {
       "id": "R-4",
@@ -106,7 +112,9 @@
       "level": "中",
       "status": "open",
       "evidence": "A-1/E10,E11",
-      "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定"
+      "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定",
+      "prob": "中",
+      "impact": "中"
     },
     {
       "id": "R-5",
@@ -114,7 +122,9 @@
       "level": "中",
       "status": "open",
       "evidence": "A-1/C7",
-      "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"
+      "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道",
+      "prob": "中",
+      "impact": "中"
     },
     {
       "id": "R-6",
@@ -122,7 +132,9 @@
       "level": "低",
       "status": "open",
       "evidence": "A-1/C8",
-      "mitigation": "显式失败+可重试,不做静默重连"
+      "mitigation": "显式失败+可重试,不做静默重连",
+      "prob": "低",
+      "impact": "中"
     },
     {
       "id": "R-7",
@@ -130,7 +142,9 @@
       "level": "中",
       "status": "closed",
       "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream",
-      "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"
+      "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)",
+      "prob": "中",
+      "impact": "中"
     },
     {
       "id": "R-8",
@@ -138,7 +152,9 @@
       "level": "低",
       "status": "closed",
       "evidence": "阻塞面已消:GIT_TERMINAL_PROMPT=0 timeout 120 git push <url> master:master → 输出 `4b08ff41..1d5653d6  master -> master`,PUSH_EXIT=0(3 条待推提交 05b41c0a+304ccb10+1d5653d6 全部上远端);回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=1d5653d6d6e02f75d9fb9084c56088b117b8c994,与 git rev-parse HEAD 逐字符一致。残留观察:推送后 git ls-remote 同一 URL 仍 exit 124 零输出,git 传输面时好时坏,远端水位判定继续以 API 回读为权威(见 push_log[2])",
-      "mitigation": "原缓解措施已执行完毕:push_pending 挂账期间未继续扩大提交面,网络恢复后一次性 sweep 3 条;后续推送仍按 git-hub §push 走“自检→push→API/ls-remote 回读”次序,ls-remote 挂起时改用 api.github.com git/ref 读值"
+      "mitigation": "原缓解措施已执行完毕:push_pending 挂账期间未继续扩大提交面,网络恢复后一次性 sweep 3 条;后续推送仍按 git-hub §push 走“自检→push→API/ls-remote 回读”次序,ls-remote 挂起时改用 api.github.com git/ref 读值",
+      "prob": "低",
+      "impact": "低"
     },
     {
       "id": "R-9",
@@ -146,7 +162,9 @@
       "level": "中",
       "status": "open",
       "evidence": "A-2/E21,E22,E24,E25,E27;12-26 复测 8 路并发全 200",
-      "mitigation": "FR-12 + AC-10:识别状态码给可读语义、不进重试风暴、绝不把上游错误体或裸异常串当可见回答下发;AC-10 验证以单测注入 429/5xx/超时三档为主,运行时以死端口 base 实测非 2xx 通路"
+      "mitigation": "FR-12 + AC-10:识别状态码给可读语义、不进重试风暴、绝不把上游错误体或裸异常串当可见回答下发;AC-10 验证以单测注入 429/5xx/超时三档为主,运行时以死端口 base 实测非 2xx 通路",
+      "prob": "高",
+      "impact": "高"
     },
     {
       "id": "R-10",
@@ -154,7 +172,59 @@
       "level": "中",
       "status": "open",
       "evidence": "A-2/E19,E23,E24,E25,E26①②③;llama-server 命令行含 --mmproj 与 --alias qwen4-35b-uncensored-adq6(pid 4748,12-26 23:02 起)",
-      "mitigation": "FR-4/FR-9/FR-11 的能力与模型名判定由方案阶段定形(配置声明或探测),不得硬编码、不得依赖上游拒绝;AC-9 运行时验证改在“能力判定为不支持”的配置下做;图片路是否移植留作后续需求候选(R-020 范围不变)"
+      "mitigation": "FR-4/FR-9/FR-11 的能力与模型名判定由方案阶段定形(配置声明或探测),不得硬编码、不得依赖上游拒绝;AC-9 运行时验证改在“能力判定为不支持”的配置下做;图片路是否移植留作后续需求候选(R-020 范围不变)",
+      "prob": "中",
+      "impact": "中"
+    },
+    {
+      "id": "R-11",
+      "desc": "model_manager._save_config() 只写 chat_model/embedding_model/vector_store_model 三键(model_manager.py:77-90),任何一次 set_chat_model()/set_embedding_model() 都会把 model_config.json 里的 llm_channel 抹掉,热切静默失效且无报错",
+      "prob": "高",
+      "impact": "中",
+      "level": "中",
+      "mitigation": "C7:_load_config 保存原始 dict、_save_config 在副本上更新三键后写回(保留未知键);单测:写含 llm_channel 的配置 → set_chat_model → 回读断言键仍在",
+      "status": "open",
+      "evidence": "design-change.md r1 风险节(架构阶段识别);代码现状读盘 2026-12-26"
+    },
+    {
+      "id": "R-12",
+      "desc": "AgentLLM.supports_tools() 是模型名启发式(core/agent/llm.py:57-67 known 列表),compat 侧发布名 local 或映射名命中不了 → 返回 False → 工具循环被误关,Agent 路静默退化纯文本",
+      "prob": "高",
+      "impact": "中",
+      "level": "中",
+      "mitigation": "C8:改为通道 capabilities().tools 优先、名称启发式兜底;单测断言 compat 下 supports_tools()=True 且工具循环真触发",
+      "status": "open",
+      "evidence": "design-change.md r1 风险节(架构阶段识别);代码现状读盘 2026-12-26"
+    },
+    {
+      "id": "R-13",
+      "desc": "SSE 事件帧形状回归:R-001 契约 + R-019 刚交付的 /m 界面 + R-016 canary 都吃这套帧,改传输时最易动到 type/meta/delta/done/error 键",
+      "prob": "中",
+      "impact": "高",
+      "level": "高",
+      "mitigation": "C10 只改 error 帧文案内容不改键名;帧形状快照单测(两通道各一组)+ AC-3/AC-7 全量 pytest + canary 走查",
+      "status": "open",
+      "evidence": "design-change.md r1 风险节(架构阶段识别);代码现状读盘 2026-12-26"
+    },
+    {
+      "id": "R-14",
+      "desc": "每请求现读 model_config.json 的性能(µs 级)与竞态(保存瞬间读到半截 JSON → 解析失败)",
+      "prob": "中",
+      "impact": "低",
+      "level": "低",
+      "mitigation": "解析失败/缺键/非法值 → 回退 LLM_CHANNEL_DEFAULT + evt=llm.channel fallback=true;单测覆盖 文件不存在/半截 JSON/非法取值 三档",
+      "status": "open",
+      "evidence": "design-change.md r1 风险节(架构阶段识别);代码现状读盘 2026-12-26"
+    },
+    {
+      "id": "R-15",
+      "desc": "compat 侧能力缺省 vision=false 在 mmproj 已加载的实例上会说假话:用户发图被门禁拦下而其实可用(A-2/C12 实测 12-26 图片输入 200)",
+      "prob": "中",
+      "impact": "中",
+      "level": "中",
+      "mitigation": "能力可由 model_config.json 可选键覆盖;LLM_IMAGE_GATE_STRICT=false 回滚 strip;提示文案说明缺哪项能力与需要怎样的实例;图片路迁移留作后续需求候选",
+      "status": "open",
+      "evidence": "design-change.md r1 风险节(架构阶段识别);代码现状读盘 2026-12-26"
     }
   ],
   "repo": {
@@ -200,5 +270,11 @@
       "note": "冻结门禁落账 + A-2 取证校正提交;本次 sweep 了 3 条欠账(e3fbaf8e 推送成功记账、c6ce4fe8 state.json JSON 修复、be372cff 冻结落账)。附带处置:显式 URL 推送不推进 tracking ref,origin/master 原停在 1d5653d6,按 API 回读值 git update-ref 对齐到 be372cff(仅改本地引用),对齐后 origin/master..HEAD --count=0。本次记账提交自身为自我指涉残余项,下次推送 sweep;在此之前水位只会保守落后。"
     }
   ],
-  "updated_at": "2026-12-26T23:11:41+08:00"
+  "updated_at": "2026-12-26T23:14:50+08:00",
+  "design_change": {
+    "file": "design-change.md",
+    "revision": "r1",
+    "date": "2026-12-26",
+    "status": "draft"
+  }
 }

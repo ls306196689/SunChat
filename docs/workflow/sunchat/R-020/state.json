@@ -161,7 +161,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "1d5653d6d6e02f75d9fb9084c56088b117b8c994",
+    "last_pushed_commit": "be372cff04e135fe5876f088e0d0cb9d36fb4d76",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -190,7 +190,15 @@
       "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  4b08ff41..1d5653d6  master -> master` + PUSH_EXIT=0;回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=1d5653d6d6e02f75d9fb9084c56088b117b8c994;git rev-parse HEAD → 1d5653d6d6e02f75d9fb9084c56088b117b8c994(与远端逐字符一致);git rev-list 4b08ff411..HEAD --count → 3",
       "pre_push_check": "base=last_pushed_commit:4b08ff411 pending=3 → CLEAN(FAIL=0)",
       "note": "网络恢复后一次性 sweep 全部欠账 3 条(05b41c0a 推送记账 + 304ccb10 推送失败记账 + 1d5653d6 澄清结论回写),push_pending 清零、风险 R-8 关闭。取据方式说明:推送成功后 git ls-remote 同一 URL 仍 exit 124 零输出,故远端水位以 api.github.com git/ref 回读值为权威证据(硬规则 15 的“一条命令可回读”由该 curl + python 取 object.sha 满足),未把 ls-remote 超时当作推送失败的证据——push 自身 exit 0 且远端 sha 已推进。本次记账提交(含本条 push_log 的提交)是自我指涉残余项:若后续推送它,水位以那次回读为准;在此之前 last_pushed_commit=1d5653d6 相对远端真值只会保守落后、不会虚高(fail-safe 方向)。附带处置:本地 refs/remotes/origin/master 仍停在 4b08ff41(显式 URL 推送不推进 tracking ref),按 API 回读值 git update-ref 对齐到 1d5653d6,仅改本地引用。"
+    },
+    {
+      "at": "2026-12-26",
+      "range": "1d5653d6d6e02f75d9fb9084c56088b117b8c994..be372cff04e135fe5876f088e0d0cb9d36fb4d76",
+      "result": "SUCCESS",
+      "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  1d5653d6..be372cff  master -> master` + PUSH_EXIT=0;回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → object.sha=be372cff04e135fe5876f088e0d0cb9d36fb4d76;git rev-parse HEAD → 同值逐字符一致;git rev-list 1d5653d6..HEAD --oneline → 3 条(e3fbaf8e + c6ce4fe8 + be372cff)",
+      "pre_push_check": "base=last_pushed_commit:1d5653d6d pending=3 sample_bytes=35212 diff_bytes=50554 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中) / FAIL=0;另 T-COMMIT-RNNN 3条规范 PASS",
+      "note": "冻结门禁落账 + A-2 取证校正提交;本次 sweep 了 3 条欠账(e3fbaf8e 推送成功记账、c6ce4fe8 state.json JSON 修复、be372cff 冻结落账)。附带处置:显式 URL 推送不推进 tracking ref,origin/master 原停在 1d5653d6,按 API 回读值 git update-ref 对齐到 be372cff(仅改本地引用),对齐后 origin/master..HEAD --count=0。本次记账提交自身为自我指涉残余项,下次推送 sweep;在此之前水位只会保守落后。"
     }
   ],
-  "updated_at": "2026-12-26T23:11:10+08:00"
+  "updated_at": "2026-12-26T23:11:41+08:00"
 }

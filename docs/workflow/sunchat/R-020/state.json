@@ -1,34 +1,161 @@
 {
   "req_id": "R-020",
   "req_type": "iteration",
-  "base_requirements": ["R-001", "R-006", "R-008", "R-013"],
+  "base_requirements": [
+    "R-001",
+    "R-006",
+    "R-008",
+    "R-013"
+  ],
   "project": "sunchat",
-  "phase": "clarify",
-  "gates": [],
+  "phase": "requirements",
+  "gates": [
+    {
+      "gate": "requirements_confirmed",
+      "at": "2026-12-26T23:11:10+08:00",
+      "confirmed_by": "user",
+      "quote": "确认冻结,进架构阶段"
+    }
+  ],
   "clarifications": [
-    {"id": "Q-1", "topic": "通道选择粒度(env 静态 / model_config.json 运行时热切)", "status": "closed", "decision": "D-020-009", "answer": "model_config.json 的 llm_channel 键运行时热切,改配置不重启;env 只承载端点 URL 等值"},
-    {"id": "Q-2", "topic": "图片对话与向量嵌入两条路在无提供方前提下的处置", "status": "closed", "decision": "D-020-010", "answer": "显式标记不可用 + 可读提示(FR-11);代码路径不删不改,入口能力判定 + evt 日志;不假可用"},
-    {"id": "Q-3", "topic": "reasoning_content 展示策略", "status": "closed", "decision": "D-020-011", "answer": "丢弃,不并入可见 content、不下发前端;只把 reasoning token 计数写 evt 日志"},
-    {"id": "Q-4", "topic": "默认通道取值(compat 默认 / ollama 保持默认)", "status": "closed", "decision": "D-020-012", "answer": "默认 openai_compatible(:11435);ollama 保留为显式可回退通道"},
-    {"id": "Q-5", "topic": "max_tokens 发送策略(reasoning 计入 completion)", "status": "closed", "decision": "D-020-013", "answer": "发送 max(既有配置值, 下限),下限默认 4096 且可配置;单测覆盖三档边界"}
+    {
+      "id": "Q-1",
+      "topic": "通道选择粒度(env 静态 / model_config.json 运行时热切)",
+      "status": "closed",
+      "decision": "D-020-009",
+      "answer": "model_config.json 的 llm_channel 键运行时热切,改配置不重启;env 只承载端点 URL 等值"
+    },
+    {
+      "id": "Q-2",
+      "topic": "图片对话与向量嵌入两条路在无提供方前提下的处置",
+      "status": "closed",
+      "decision": "D-020-010",
+      "answer": "显式标记不可用 + 可读提示(FR-11);代码路径不删不改,入口能力判定 + evt 日志;不假可用"
+    },
+    {
+      "id": "Q-3",
+      "topic": "reasoning_content 展示策略",
+      "status": "closed",
+      "decision": "D-020-011",
+      "answer": "丢弃,不并入可见 content、不下发前端;只把 reasoning token 计数写 evt 日志"
+    },
+    {
+      "id": "Q-4",
+      "topic": "默认通道取值(compat 默认 / ollama 保持默认)",
+      "status": "closed",
+      "decision": "D-020-012",
+      "answer": "默认 openai_compatible(:11435);ollama 保留为显式可回退通道"
+    },
+    {
+      "id": "Q-5",
+      "topic": "max_tokens 发送策略(reasoning 计入 completion)",
+      "status": "closed",
+      "decision": "D-020-013",
+      "answer": "发送 max(既有配置值, 下限),下限默认 4096 且可配置;单测覆盖三档边界"
+    }
   ],
   "modules": [],
   "steps": [],
   "analyses": [
-    {"id": "A-1", "topic": "LLM 调用面与 :11435 兼容能力取证", "file": "analysis.md", "date": "2026-12-24", "status": "closed"}
+    {
+      "id": "A-1",
+      "topic": "LLM 调用面与 :11435 兼容能力取证",
+      "file": "analysis.md",
+      "date": "2026-12-24",
+      "status": "closed"
+    },
+    {
+      "id": "A-2",
+      "topic": "冻结前补充取证(E19~E23)的一手输出入档、复测与归因校正",
+      "file": "analysis.md",
+      "date": "2026-12-24~26",
+      "status": "closed"
+    }
   ],
-  "requirements_version": 2,
+  "requirements_version": 1,
   "change_count": 0,
   "escalated_from_micro": false,
   "risks": [
-    {"id": "R-1", "desc": "reasoning token 计入 completion_tokens,小 max_tokens 会让可见 content 返回空串", "level": "中", "status": "open", "evidence": "A-1/E9", "mitigation": "适配层不沿用低 max_tokens;按 reasoning 预算放大或不发送"},
-    {"id": "R-2", "desc": "compat 服务无 /api/tags 与 /api/show,仅改 LLM_API_URL 会破坏 model_manager 可用性/清单探测", "level": "高", "status": "open", "evidence": "A-1/E6,E7,E8", "mitigation": "通道抽象:清单与探活走 /v1/models 的通道实现"},
-    {"id": "R-3", "desc": "compat 只发布 id=local,而运行时 model_config.json 是 Ollama 风格 org/name:tag,名称不通导致拒答或错模型", "level": "中", "status": "open", "evidence": "A-1/E5,E12", "mitigation": "模型名映射决策 + 单测覆盖"},
-    {"id": "R-4", "desc": "图片对话(R-008/R-010)与嵌入在两服务上均无可用提供方,范围处理不当会扩大用户可见降级", "level": "中", "status": "open", "evidence": "A-1/E10,E11", "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定"},
-    {"id": "R-5", "desc": "双通道并存造成行为分叉与测试矩阵翻倍", "level": "中", "status": "open", "evidence": "A-1/C7", "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"},
-    {"id": "R-6", "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求", "level": "低", "status": "open", "evidence": "A-1/C8", "mitigation": "显式失败+可重试,不做静默重连"},
-    {"id": "R-7", "desc": "state.repo 曾记 last_pushed_commit=fa44e299 / branch=main,与 git 真相(master、origin/master=560bb25f)不符;该值会把 pre-push 基线抬到未推提交,使敏感自检漏扫 fa44e299 的新增行(fail-open)", "level": "中", "status": "closed", "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream", "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"},
-    {"id": "R-8", "desc": "github.com:443 的 git 传输通道不可达(api.github.com 同刻可用),导致记账提交 05b41c0a 无法推送;欠账期间本地 HEAD 与远端不一致,若继续提交会扩大待推面", "level": "低", "status": "closed", "evidence": "阻塞面已消:GIT_TERMINAL_PROMPT=0 timeout 120 git push <url> master:master → 输出 `4b08ff41..1d5653d6  master -> master`,PUSH_EXIT=0(3 条待推提交 05b41c0a+304ccb10+1d5653d6 全部上远端);回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=1d5653d6d6e02f75d9fb9084c56088b117b8c994,与 git rev-parse HEAD 逐字符一致。残留观察:推送后 git ls-remote 同一 URL 仍 exit 124 零输出,git 传输面时好时坏,远端水位判定继续以 API 回读为权威(见 push_log[2])", "mitigation": "原缓解措施已执行完毕:push_pending 挂账期间未继续扩大提交面,网络恢复后一次性 sweep 3 条;后续推送仍按 git-hub §push 走“自检→push→API/ls-remote 回读”次序,ls-remote 挂起时改用 api.github.com git/ref 读值"}
+    {
+      "id": "R-1",
+      "desc": "reasoning token 计入 completion_tokens,小 max_tokens 会让可见 content 返回空串",
+      "level": "中",
+      "status": "open",
+      "evidence": "A-1/E9",
+      "mitigation": "适配层不沿用低 max_tokens;按 reasoning 预算放大或不发送"
+    },
+    {
+      "id": "R-2",
+      "desc": "compat 服务无 /api/tags 与 /api/show,仅改 LLM_API_URL 会破坏 model_manager 可用性/清单探测",
+      "level": "高",
+      "status": "open",
+      "evidence": "A-1/E6,E7,E8",
+      "mitigation": "通道抽象:清单与探活走 /v1/models 的通道实现"
+    },
+    {
+      "id": "R-3",
+      "desc": "compat 只发布 id=local,而运行时 model_config.json 是 Ollama 风格 org/name:tag,名称不通导致拒答或错模型",
+      "level": "中",
+      "status": "open",
+      "evidence": "A-1/E5,E12",
+      "mitigation": "模型名映射决策 + 单测覆盖"
+    },
+    {
+      "id": "R-4",
+      "desc": "图片对话(R-008/R-010)与嵌入在两服务上均无可用提供方,范围处理不当会扩大用户可见降级",
+      "level": "中",
+      "status": "open",
+      "evidence": "A-1/E10,E11",
+      "mitigation": "范围显式化,不静默替换;归 Q-2 用户裁定"
+    },
+    {
+      "id": "R-5",
+      "desc": "双通道并存造成行为分叉与测试矩阵翻倍",
+      "level": "中",
+      "status": "open",
+      "evidence": "A-1/C7",
+      "mitigation": "统一内部消息/事件契约,通道只做传输;回归断言覆盖两通道"
+    },
+    {
+      "id": "R-6",
+      "desc": ":11435 由 local-llm-manager 管理,换模型/重启期端点抖动会中断长请求",
+      "level": "低",
+      "status": "open",
+      "evidence": "A-1/C8",
+      "mitigation": "显式失败+可重试,不做静默重连"
+    },
+    {
+      "id": "R-7",
+      "desc": "state.repo 曾记 last_pushed_commit=fa44e299 / branch=main,与 git 真相(master、origin/master=560bb25f)不符;该值会把 pre-push 基线抬到未推提交,使敏感自检漏扫 fa44e299 的新增行(fail-open)",
+      "level": "中",
+      "status": "closed",
+      "evidence": "git rev-list origin/master..HEAD --count=2; git merge-base --is-ancestor fa44e299 origin/master → 非祖先; git status -sb 无 upstream",
+      "mitigation": "水位改记 560bb25f4a9081e044b86f610d91f2dd9af579c2、branch 改 master、remote 记全 URL;以 pending=2 重跑 pre-push(见 decisions D-020-007)"
+    },
+    {
+      "id": "R-8",
+      "desc": "github.com:443 的 git 传输通道不可达(api.github.com 同刻可用),导致记账提交 05b41c0a 无法推送;欠账期间本地 HEAD 与远端不一致,若继续提交会扩大待推面",
+      "level": "低",
+      "status": "closed",
+      "evidence": "阻塞面已消:GIT_TERMINAL_PROMPT=0 timeout 120 git push <url> master:master → 输出 `4b08ff41..1d5653d6  master -> master`,PUSH_EXIT=0(3 条待推提交 05b41c0a+304ccb10+1d5653d6 全部上远端);回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=1d5653d6d6e02f75d9fb9084c56088b117b8c994,与 git rev-parse HEAD 逐字符一致。残留观察:推送后 git ls-remote 同一 URL 仍 exit 124 零输出,git 传输面时好时坏,远端水位判定继续以 API 回读为权威(见 push_log[2])",
+      "mitigation": "原缓解措施已执行完毕:push_pending 挂账期间未继续扩大提交面,网络恢复后一次性 sweep 3 条;后续推送仍按 git-hub §push 走“自检→push→API/ls-remote 回读”次序,ls-remote 挂起时改用 api.github.com git/ref 读值"
+    },
+    {
+      "id": "R-9",
+      "desc": "上游非 2xx(429 繁忙 / 5xx / 超时 / 模型未加载)在 SunChat 侧没有状态码分支:core/llm.py 四条出口(chat 70-72、generate 106-136、generate_detailed 158-173、chat_stream 189-191)只有 raise_for_status();流式 generate(raise_on_error=False) 在 124 行把裸异常串(含状态码与我方发起 URL)yield 进可见回答,非流式在 136 行 return 空串(静默空回答)。主聊天链路 chat_service.py:174/178/541/604 均未传 raise_on_error。429 slot busy 这一具体触发条件本机三度并发探测(12-24 n=4、12-24 n=8、12-26 n=8)均未复现(n429=0),属 llama.cpp 通用繁忙语义 + 防御性处理",
+      "level": "中",
+      "status": "open",
+      "evidence": "A-2/E21,E22,E24,E25,E27;12-26 复测 8 路并发全 200",
+      "mitigation": "FR-12 + AC-10:识别状态码给可读语义、不进重试风暴、绝不把上游错误体或裸异常串当可见回答下发;AC-10 验证以单测注入 429/5xx/超时三档为主,运行时以死端口 base 实测非 2xx 通路"
+    },
+    {
+      "id": "R-10",
+      "desc": "环境漂移使 12-24 取证与当前运行时不一致:① :8300 的 llama-server 现带 --mmproj(12-26 图片输入 200 可用并答对 8×8 纯红 PNG 颜色),A-1/E10 的“两服务均无图片提供方”是时点事实;② 未知模型名的上游行为两日不一致(12-24 静默 200 由 local 承接、12-26 显式 404 unknown_model + 5 个 candidates 登记名);③ /v1/models 两度都只发布 id=local,而当前加载的是 qwen4-35b-uncensored-adq6,与 model_config.json 的 chat_model=metalspork/qwen3.8-flash-next-ud:UD-Q4_K_XL 不同(A-1 假设① 被推翻);④ 429 与 service: :8300 两项归因经溯源只存在于 R-020 自身文档与压缩摘要,已降级为假设",
+      "level": "中",
+      "status": "open",
+      "evidence": "A-2/E19,E23,E24,E25,E26①②③;llama-server 命令行含 --mmproj 与 --alias qwen4-35b-uncensored-adq6(pid 4748,12-26 23:02 起)",
+      "mitigation": "FR-4/FR-9/FR-11 的能力与模型名判定由方案阶段定形(配置声明或探测),不得硬编码、不得依赖上游拒绝;AC-9 运行时验证改在“能力判定为不支持”的配置下做;图片路是否移植留作后续需求候选(R-020 范围不变)"
+    }
   ],
   "repo": {
     "created": true,
@@ -65,5 +192,5 @@
       "note": "网络恢复后一次性 sweep 全部欠账 3 条(05b41c0a 推送记账 + 304ccb10 推送失败记账 + 1d5653d6 澄清结论回写),push_pending 清零、风险 R-8 关闭。取据方式说明:推送成功后 git ls-remote 同一 URL 仍 exit 124 零输出,故远端水位以 api.github.com git/ref 回读值为权威证据(硬规则 15 的“一条命令可回读”由该 curl + python 取 object.sha 满足),未把 ls-remote 超时当作推送失败的证据——push 自身 exit 0 且远端 sha 已推进。本次记账提交(含本条 push_log 的提交)是自我指涉残余项:若后续推送它,水位以那次回读为准;在此之前 last_pushed_commit=1d5653d6 相对远端真值只会保守落后、不会虚高(fail-safe 方向)。附带处置:本地 refs/remotes/origin/master 仍停在 4b08ff41(显式 URL 推送不推进 tracking ref),按 API 回读值 git update-ref 对齐到 1d5653d6,仅改本地引用。"
     }
   ],
-  "updated_at": "2026-12-24T20:40:00+08:00"
+  "updated_at": "2026-12-26T23:11:10+08:00"
 }

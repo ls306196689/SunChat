@@ -1,6 +1,6 @@
 # sunchat 需求台账
 
-当前需求 ID:R-020(LLM OpenAI 兼容通道,expand) | R-019 仍 active(execute 6/6 步已完成,归档节点待确认) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-021 |
+当前需求 ID:R-020(LLM OpenAI 兼容通道,**requirements** —— 冻结门禁 `requirements_confirmed` 已过,用户原话"确认冻结,进架构阶段";取证校正见 A-2/D-020-016) | R-019 仍 active(execute 6/6 步已完成,归档节点待确认) | R-018 仍 active(execute,step-5 待真人素材) | 下一个将分配:R-021 |
 设计基线:见 baseline.md
 
 ## 需求历史
@@ -49,3 +49,11 @@
   图片/视频对话与向量嵌入不移植(两服务均无提供方,取证 R-020/analysis.md A-1/E10,E11)。
   不改前端(含 R-019 `/m`)、不改鉴权;改动面 `core/llm.py`、`core/model_manager.py`、
   `config.py` + 新增通道模块。
+- R-020 取证校正(2026-12-26,`R-020/analysis.md` **A-2/E19~E27** + decisions **D-020-016**):
+  冻结件原先引用的 `A-1/E19~E23` 从未入档,12-26 取回一手输出并复测后 —— ① 上游回显
+  `service: :8300 (llama-server)` 与 ② 并发 429 `slot busy` 两项**降级为假设**(错误体逐字
+  摘录不含 `service` 字段;三度并发 n=4/8/8 均 `n429=0`;全仓 + 全转录 grep 只命中 R-020 自身
+  文档与压缩摘要);③ 可回读的硬事实换成 `core/llm.py` 四条出口无状态码分支(流式 124 行
+  `[Error: …]` 进可见流、非流式 136 行静默空串),FR-12/AC-10 据此保留;④ 12-26 llama-server
+  已带 `--mmproj`,**图片输入 200 可用** ⇒ FR-9/FR-11 能力判定不得硬编码、AC-9 运行时验证改在
+  "能力判定为不支持"的配置下做,图片迁移留作后续需求候选(风险 R-10,R-020 范围不变)。

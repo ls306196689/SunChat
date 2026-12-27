@@ -60,7 +60,47 @@
       "answer": "发送 max(既有配置值, 下限),下限默认 4096 且可配置;单测覆盖三档边界"
     }
   ],
-  "modules": [],
+  "modules": [
+    {
+      "id": "M1",
+      "name": "llm-channel",
+      "file": "modules/llm-channel.md",
+      "design_done": true,
+      "confirmed_at": "2026-12-27T16:11:32+08:00",
+      "confirmed_by": "user",
+      "quote": "确认 M1,进入 M2"
+    },
+    {
+      "id": "M2",
+      "name": "model-manager",
+      "file": "modules/model-manager.md",
+      "design_done": false
+    },
+    {
+      "id": "M3",
+      "name": "llm-service",
+      "file": "modules/llm-service.md",
+      "design_done": false
+    },
+    {
+      "id": "M4",
+      "name": "agent-llm",
+      "file": "modules/agent-llm.md",
+      "design_done": false
+    },
+    {
+      "id": "M5",
+      "name": "chat-service",
+      "file": "modules/chat-service.md",
+      "design_done": false
+    },
+    {
+      "id": "M6",
+      "name": "observability-llm",
+      "file": "modules/observability-llm.md",
+      "design_done": false
+    }
+  ],
   "steps": [],
   "analyses": [
     {
@@ -284,7 +324,7 @@
       "note": "sweep 3 条:ff1c1922(上一轮 push 记账)、4993a0f6(design-change.md r1 + R-11~R-15 + phase=architecture)、0b511f15(架构门禁落账 + phase=modules)。显式 URL 推送不推进 tracking ref,origin/master 按 API 回读值 git update-ref 对齐到 0b511f15(仅本地引用)。本次记账提交为自我指涉残余项,下次推送 sweep。"
     }
   ],
-  "updated_at": "2026-12-27T16:06:50+08:00",
+  "updated_at": "2026-12-27T16:11:32+08:00",
   "design_change": {
     "file": "design-change.md",
     "revision": "r1",

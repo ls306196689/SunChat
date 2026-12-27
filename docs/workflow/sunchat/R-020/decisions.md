@@ -35,3 +35,7 @@
 ## 架构阶段(architecture)
 
 - [D-020-018] 2026-12-27 架构门禁落账与 phase 跃迁: **`state.gates[]` 追加 `{"gate":"architecture_confirmed","at":"2026-12-27T16:06:04+08:00","confirmed_by":"user","quote":"确认架构,进模块设计"}`,`phase` 由 `requirements` 改为 `modules`,`design-change.md` 状态改为 `architecture_confirmed(r1)`**。理由: `design-change.md` r1 的呈现内容含变更清单 C1~C14、模块表 M1~M6、无环数据流、6 条关键时序、通道接口契约草案、风险表 R-1~R-15(架构阶段新增 R-11~R-15)、可观测性/测试约定/不做清单与 OPT-039 自查;`compliance.sh gate:architecture sunchat/R-020` 复跑 **FAIL=0(6 条全 PASS)** 后经 AskUserQuestion 单独提问(门禁 question 发起前已跑机械校验),用户明示确认 —— 非"没反对",且 quote 为 question 回包原文。放弃: 记"整批确认模块文档"(用户选的是"确认架构,进模块设计",故 Phase 5 按依赖拓扑 **逐模块** question 确认,不在开始时申请整批)、`confirmed_by:"blanket"`(本节点非 blanket 节点,且确有一次性 question 回包)、先记后问(门禁行只在回包后写)。
+
+- [D-020-019] 2026-12-27 Phase 5 模块级细化: **全局 `requests.Session`(`_http`)的归属由 M1(`core/channels/base.py`)持有,M3(`core/llm.py`)以别名重导出**。理由: `design-change.md` r1 的无环论证要求 M1 只依赖 `config`/`logger`/`model_config.json`;若 M1 从 `core.llm` 导入 `_http`,会形成 M1↔M3 环,M3 又依赖 M1。M4 现有的 `from core.llm import _http` 不用改(别名重导出保持兼容)。范围、接口与用户裁定不变,属模块级细化,已在 `R-020/modules/llm-channel.md` 的依赖节写明。
+
+- [D-020-020] 2026-12-27 Phase 5 逐模块门禁:M1(llm-channel)设计确认落账 —— `state.modules[M1].design_done=true`,`confirmed_by:"user"`,`quote:"确认 M1,进入 M2"`。理由: `R-020/modules/llm-channel.md` r1 经架构门禁确认的接口契约落地(对外接口第一正文节、能力边界、9 点关键逻辑、依赖表),经 AskUserQuestion 逐模块提问后用户明示确认;呈现内容含会话归属细化(D-020-019)。放弃: 整批确认 M2~M6(用户选了"确认 M1,进入 M2"),故按依赖拓扑继续逐模块。

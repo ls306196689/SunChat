@@ -237,7 +237,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "be372cff04e135fe5876f088e0d0cb9d36fb4d76",
+    "last_pushed_commit": "0b511f1566f25c9c8a2374aab7deb9f55f7d72ea",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -274,9 +274,17 @@
       "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  1d5653d6..be372cff  master -> master` + PUSH_EXIT=0;回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → object.sha=be372cff04e135fe5876f088e0d0cb9d36fb4d76;git rev-parse HEAD → 同值逐字符一致;git rev-list 1d5653d6..HEAD --oneline → 3 条(e3fbaf8e + c6ce4fe8 + be372cff)",
       "pre_push_check": "base=last_pushed_commit:1d5653d6d pending=3 sample_bytes=35212 diff_bytes=50554 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN(两轨新增行与全量 diff 均无命中) / FAIL=0;另 T-COMMIT-RNNN 3条规范 PASS",
       "note": "冻结门禁落账 + A-2 取证校正提交;本次 sweep 了 3 条欠账(e3fbaf8e 推送成功记账、c6ce4fe8 state.json JSON 修复、be372cff 冻结落账)。附带处置:显式 URL 推送不推进 tracking ref,origin/master 原停在 1d5653d6,按 API 回读值 git update-ref 对齐到 be372cff(仅改本地引用),对齐后 origin/master..HEAD --count=0。本次记账提交自身为自我指涉残余项,下次推送 sweep;在此之前水位只会保守落后。"
+    },
+    {
+      "at": "2026-12-27",
+      "range": "be372cff04e135fe5876f088e0d0cb9d36fb4d76..0b511f1566f25c9c8a2374aab7deb9f55f7d72ea",
+      "result": "SUCCESS",
+      "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  be372cff..0b511f15  master -> master` + PUSH_EXIT=0;回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → object.sha=0b511f1566f25c9c8a2374aab7deb9f55f7d72ea;git rev-parse HEAD → 同值逐字符一致",
+      "pre_push_check": "base=last_pushed_commit:be372cff0 pending=3 sample_bytes=30544 diff_bytes=43903 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN / FAIL=0;T-COMMIT-RNNN 3条规范 PASS",
+      "note": "sweep 3 条:ff1c1922(上一轮 push 记账)、4993a0f6(design-change.md r1 + R-11~R-15 + phase=architecture)、0b511f15(架构门禁落账 + phase=modules)。显式 URL 推送不推进 tracking ref,origin/master 按 API 回读值 git update-ref 对齐到 0b511f15(仅本地引用)。本次记账提交为自我指涉残余项,下次推送 sweep。"
     }
   ],
-  "updated_at": "2026-12-27T16:06:28+08:00",
+  "updated_at": "2026-12-27T16:06:50+08:00",
   "design_change": {
     "file": "design-change.md",
     "revision": "r1",

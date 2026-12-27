@@ -74,7 +74,10 @@
       "id": "M2",
       "name": "model-manager",
       "file": "modules/model-manager.md",
-      "design_done": false
+      "design_done": true,
+      "confirmed_at": "2026-12-27T18:33:53+08:00",
+      "confirmed_by": "user",
+      "quote": "确认 M2,进入 M3"
     },
     {
       "id": "M3",
@@ -277,7 +280,7 @@
     "created": true,
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
-    "last_pushed_commit": "0b511f1566f25c9c8a2374aab7deb9f55f7d72ea",
+    "last_pushed_commit": "4285edc10543234f156bec32aaa74e8d62aa0904",
     "push_pending": false,
     "adopted_at_commit": null
   },
@@ -322,9 +325,17 @@
       "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  be372cff..0b511f15  master -> master` + PUSH_EXIT=0;回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → object.sha=0b511f1566f25c9c8a2374aab7deb9f55f7d72ea;git rev-parse HEAD → 同值逐字符一致",
       "pre_push_check": "base=last_pushed_commit:be372cff0 pending=3 sample_bytes=30544 diff_bytes=43903 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN / FAIL=0;T-COMMIT-RNNN 3条规范 PASS",
       "note": "sweep 3 条:ff1c1922(上一轮 push 记账)、4993a0f6(design-change.md r1 + R-11~R-15 + phase=architecture)、0b511f15(架构门禁落账 + phase=modules)。显式 URL 推送不推进 tracking ref,origin/master 按 API 回读值 git update-ref 对齐到 0b511f15(仅本地引用)。本次记账提交为自我指涉残余项,下次推送 sweep。"
+    },
+    {
+      "at": "2026-12-27",
+      "range": "0b511f1566f25c9c8a2374aab7deb9f55f7d72ea..4285edc10543234f156bec32aaa74e8d62aa0904",
+      "result": "SUCCESS",
+      "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  0b511f15..4285edc1  master -> master` + PUSH_EXIT=0;回读 API object.sha=4285edc10543234f156bec32aaa74e8d62aa0904;git rev-parse HEAD 同值",
+      "pre_push_check": "base=last_pushed_commit:0b511f156 pending=2 sample_bytes=13703 diff_bytes=19097 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN / FAIL=0",
+      "note": "sweep 2 条:0c24010d(push 记账第 5 条)、4285edc1(M1 模块设计 + M2 初稿)。origin/master 按 API 回读值 update-ref 对齐(仅本地引用)。本条 push_log 与 watermark 待随 M2 确认提交一并入库(下一提交说明会同时描述)。"
     }
   ],
-  "updated_at": "2026-12-27T16:11:32+08:00",
+  "updated_at": "2026-12-27T18:33:53+08:00",
   "design_change": {
     "file": "design-change.md",
     "revision": "r1",

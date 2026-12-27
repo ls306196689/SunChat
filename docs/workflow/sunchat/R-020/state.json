@@ -8,13 +8,19 @@
     "R-013"
   ],
   "project": "sunchat",
-  "phase": "architecture",
+  "phase": "modules",
   "gates": [
     {
       "gate": "requirements_confirmed",
       "at": "2026-12-26T23:11:10+08:00",
       "confirmed_by": "user",
       "quote": "确认冻结,进架构阶段"
+    },
+    {
+      "gate": "architecture_confirmed",
+      "at": "2026-12-27T16:06:04+08:00",
+      "confirmed_by": "user",
+      "quote": "确认架构,进模块设计"
     }
   ],
   "clarifications": [
@@ -270,11 +276,11 @@
       "note": "冻结门禁落账 + A-2 取证校正提交;本次 sweep 了 3 条欠账(e3fbaf8e 推送成功记账、c6ce4fe8 state.json JSON 修复、be372cff 冻结落账)。附带处置:显式 URL 推送不推进 tracking ref,origin/master 原停在 1d5653d6,按 API 回读值 git update-ref 对齐到 be372cff(仅改本地引用),对齐后 origin/master..HEAD --count=0。本次记账提交自身为自我指涉残余项,下次推送 sweep;在此之前水位只会保守落后。"
     }
   ],
-  "updated_at": "2026-12-26T23:14:50+08:00",
+  "updated_at": "2026-12-27T16:06:28+08:00",
   "design_change": {
     "file": "design-change.md",
     "revision": "r1",
-    "date": "2026-12-26",
-    "status": "draft"
+    "status": "architecture_confirmed",
+    "date": "2026-12-27"
   }
 }

@@ -1,6 +1,6 @@
 # R-020 增量设计:LLM OpenAI 兼容通道
 
-需求: R-020 | 类型: iteration | 基线: `docs/workflow/sunchat/design/`(baseline.md 最新修订 2026-09-13 / R-015) | 状态: draft r1
+需求: R-020 | 类型: iteration | 基线: `docs/workflow/sunchat/design/`(baseline.md 最新修订 2026-09-13 / R-015) | 状态: **architecture_confirmed(r1)** | 日期: 2026-12-26 起草 / 2026-12-27 门禁确认
 输入: `R-020/requirements.md`(v1 冻结 + 2026-12-26 取证校正)、`R-020/analysis.md`(A-1/E1~E18、A-2/E19~E27)、`R-020/decisions.md`(D-020-001~D-020-017)
 取证基线(代码现状,2026-12-26 读盘): `backend/core/llm.py`(216 行)、`backend/core/model_manager.py`(349 行)、`backend/core/agent/llm.py`(71 行)、`backend/services/chat_service.py`(619 行)、`backend/app/api/v1/routes/chat.py`(547 行)、`backend/app/config.py`
 
@@ -8,7 +8,8 @@
 
 | 版本 | 日期 | 变更 | 触发 |
 |---|---|---|---|
-| r1 | 2026-12-26 | 初稿:通道抽象 + OpenAI 兼容传输的增量设计(变更清单 C1~C14、模块表 M1~M6、数据流、5 条关键时序、通道接口契约、风险表 R-1~R-14、可观测性、测试约定、不做清单) | 冻结门禁 `requirements_confirmed` 过(D-020-017),进入 architecture |
+| r1 | 2026-12-26 | 初稿:通道抽象 + OpenAI 兼容传输的增量设计(变更清单 C1~C14、模块表 M1~M6、数据流、6 条关键时序、通道接口契约、风险表 R-1~R-15、可观测性、测试约定、不做清单) | 冻结门禁 `requirements_confirmed` 过(D-020-017),进入 architecture |
+| r1(门禁) | 2026-12-27 | **架构门禁确认,无内容变更**;`gate:architecture` 复跑 FAIL=0(6 PASS)后经 AskUserQuestion 单独提问,用户明示"确认架构,进模块设计";phase → modules | 用户原话,见 decisions.md **D-020-018** |
 
 ## 技术选型
 

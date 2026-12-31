@@ -83,25 +83,29 @@
       "id": "M3",
       "name": "llm-service",
       "file": "modules/llm-service.md",
-      "design_done": false
+      "design_done": false,
+      "note": "逐模块 question 自 M3 起被用户中止(原话「continue」),文档已写齐;design_done 随 design_confirmed 整体定稿一并确认(D-020-024)"
     },
     {
       "id": "M4",
       "name": "agent-llm",
       "file": "modules/agent-llm.md",
-      "design_done": false
+      "design_done": false,
+      "note": "逐模块 question 自 M3 起被用户中止(原话「continue」),文档已写齐;design_done 随 design_confirmed 整体定稿一并确认(D-020-024)"
     },
     {
       "id": "M5",
       "name": "chat-service",
       "file": "modules/chat-service.md",
-      "design_done": false
+      "design_done": false,
+      "note": "逐模块 question 自 M3 起被用户中止(原话「continue」),文档已写齐;design_done 随 design_confirmed 整体定稿一并确认(D-020-024)"
     },
     {
       "id": "M6",
       "name": "observability-llm",
       "file": "modules/observability-llm.md",
-      "design_done": false
+      "design_done": false,
+      "note": "逐模块 question 自 M3 起被用户中止(原话「continue」),文档已写齐;design_done 随 design_confirmed 整体定稿一并确认(D-020-024)"
     }
   ],
   "steps": [],
@@ -281,7 +285,7 @@
     "remote": "https://github.com/ls306196689/SunChat.git",
     "branch": "master",
     "last_pushed_commit": "4285edc10543234f156bec32aaa74e8d62aa0904",
-    "push_pending": false,
+    "push_pending": true,
     "adopted_at_commit": null
   },
   "push_log": [
@@ -333,9 +337,18 @@
       "evidence": "推送输出 `To https://github.com/ls306196689/SunChat.git  0b511f15..4285edc1  master -> master` + PUSH_EXIT=0;回读 API object.sha=4285edc10543234f156bec32aaa74e8d62aa0904;git rev-parse HEAD 同值",
       "pre_push_check": "base=last_pushed_commit:0b511f156 pending=2 sample_bytes=13703 diff_bytes=19097 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN / FAIL=0",
       "note": "sweep 2 条:0c24010d(push 记账第 5 条)、4285edc1(M1 模块设计 + M2 初稿)。origin/master 按 API 回读值 update-ref 对齐(仅本地引用)。本条 push_log 与 watermark 待随 M2 确认提交一并入库(下一提交说明会同时描述)。"
+    },
+    {
+      "at": "2026-12-27",
+      "range": "4285edc10543234f156bec32aaa74e8d62aa0904..fd85df632852d3b68782d7febec9fdd2c9c19501(待推,未成功)",
+      "result": "FAIL",
+      "evidence": "三次尝试同因:①GnuTLS recv error (-110): The TLS connection was non-properly terminated(exit 128);②Failed to connect to github.com port 443 after 133754 ms: 连接超时(exit 128);③Failed to connect to github.com port 443 after 135133 ms: 连接超时(exit 128)。同刻回读 curl https://api.github.com/repos/ls306196689/SunChat/git/ref/heads/master → HTTP 200 object.sha=4285edc10543234f156bec32aaa74e8d62aa0904(未推进);git rev-parse HEAD → fd85df632852d3b68782d7febec9fdd2c9c19501",
+      "pre_push_check": "base=last_pushed_commit:4285edc10 pending=1 sample_bytes=6928 diff_bytes=10463 STRONG(added=0,diff=0) WEAK(added=0,diff=0) CLEAN / FAIL=0;T-COMMIT-RNNN 1条规范 PASS",
+      "evidence_missing": "",
+      "note": "按硬规则 15:推送未成功不记水位,last_pushed_commit 保持 4285edc1,真实欠账 1 条(fd85df63 = M2 确认落账 + push 记账第 6 条 + M3 初稿)。故障面为 git 传输端点(github.com:443)而 api.github.com 同刻 200,与 R-8 记录的同一种抖动一致;连续 3 次同因停手,下一个关键进展节点重试(见 decisions D-020-023)。"
     }
   ],
-  "updated_at": "2026-12-27T18:33:53+08:00",
+  "updated_at": "2026-12-31T20:21:33+08:00",
   "design_change": {
     "file": "design-change.md",
     "revision": "r1",
